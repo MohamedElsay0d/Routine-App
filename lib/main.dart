@@ -1,16 +1,38 @@
 import 'package:flutter/material.dart';
+import 'package:routine_app/core/theme/app_theme.dart';
+import 'package:routine_app/features/dev/kitchen_sink_screen.dart';
 
-void main() {
-  runApp(const MainApp());
+void main() => runApp(const RoutineApp());
+
+class RoutineApp extends StatefulWidget {
+  const RoutineApp({super.key});
+
+  @override
+  State<RoutineApp> createState() => _RoutineAppState();
 }
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+class _RoutineAppState extends State<RoutineApp> {
+  // The only allowed setState in the app: a dev-only theme switch.
+  // Real features will use Provider / ViewModels.
+  ThemeMode _themeMode = ThemeMode.light;
+
+  void _toggleTheme() {
+    setState(() {
+      _themeMode = _themeMode == ThemeMode.light
+          ? ThemeMode.dark
+          : ThemeMode.light;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(body: Center(child: Text('Hello World!'))),
+    return MaterialApp(
+      title: 'Routine',
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: _themeMode,
+      home: KitchenSinkScreen(onToggleTheme: _toggleTheme),
     );
   }
 }

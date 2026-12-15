@@ -18,6 +18,8 @@ abstract class AppColors {
   static const backgroundDark = Color(0xFF0F1513);
   static const surfaceLight = Color(0xFFFFFFFF);
   static const surfaceDark = Color(0xFF1A211E);
+  static const surfaceVariantLight = Color(0xFFEEF3F0);
+  static const surfaceVariantDark = Color(0xFF232C28);
   static const lightOnSurface = Color(0xFF14201B);
   static const lightOnSurfaceVariant = Color(0xFF5F6B66);
   static const lightOutline = Color(0xFFE3E8E5);
@@ -55,6 +57,4 @@ abstract class AppColors {
   static const darkAccentLilac = Color(0xFF392F4A);
   static const darkAccentGold = Color(0xFF453A21);
   static const darkAccentRose = Color(0xFF482E37);
-
-
 }

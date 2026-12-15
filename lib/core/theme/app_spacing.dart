@@ -1,4 +1,4 @@
-abstract class AppSpacing {
+abstract final class AppSpacing {
   static const double space4 = 4;
   static const double space8 = 8;
   static const double space12 = 12;
