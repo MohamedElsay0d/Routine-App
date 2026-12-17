@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:routine_app/core/storage/app_storage.dart';
 import 'package:routine_app/core/theme/app_theme.dart';
 import 'package:routine_app/features/dev/kitchen_sink_screen.dart';
+import 'package:routine_app/core/l10n/app_localizations.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized;
@@ -20,6 +21,7 @@ class _RoutineAppState extends State<RoutineApp> {
   // The only allowed setState in the app: a dev-only theme switch.
   // Real features will use Provider / ViewModels.
   ThemeMode _themeMode = ThemeMode.light;
+  Locale _locale = const Locale('ar');
 
   void _toggleTheme() {
     setState(() {
@@ -28,16 +30,26 @@ class _RoutineAppState extends State<RoutineApp> {
           : ThemeMode.light;
     });
   }
+  void _toggleLocale() {
+    setState(() {
+      _locale = _locale == Locale('ar')
+          ? Locale('en')
+          : Locale('ar');
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Routine',
+    return MaterialApp(    
+      onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       debugShowCheckedModeBanner: false,
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      locale: _locale,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: _themeMode,
-      home: KitchenSinkScreen(onToggleTheme: _toggleTheme),
+      home: KitchenSinkScreen(onToggleTheme: _toggleTheme , onToggleLocale:_toggleLocale),
     );
   }
 }

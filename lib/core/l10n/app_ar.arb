@@ -1,0 +1,15 @@
+{
+    "@@locale": "ar",
+    "appTitle": "روتين",
+    "appTagline": "خطوات صغيرة، كل يوم.",
+    "todayGreeting": "صباح الخير، {name}",
+    "habitsLeft": "{count, plural, =0{خلصت كل عادات النهارده} =1{فاضلة عادة واحدة} =2{فاضلتين عادتين} few{فاضل {count} عادات} many{فاضل {count} عادة} other{فاضل {count} عادة}}",
+    "streakDays": "{count, plural, =1{يوم واحد متواصل} =2{يومين متواصلين} few{{count} أيام متواصلة} many{{count} يوم متواصل} other{{count} يوم متواصل}}",
+    "howAreYouFeeling": "حاسس ايه النهارده؟",
+    "addHabit": "إضافة عادة",
+    "cancel": "إلغاء",
+    "navToday": "النهارده",
+    "navJournal": "اليوميات",
+    "navStats": "الإحصائيات",
+    "navSettings": "الإعدادات"
+  }

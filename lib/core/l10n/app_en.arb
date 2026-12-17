@@ -1,0 +1,36 @@
+{
+    "@@locale": "en",
+    "appTitle": "Routine",
+    "appTagline": "Small steps, every day.",
+    "todayGreeting": "Good morning, {name}",
+    "@todayGreeting": {
+      "placeholders": {
+        "name": {
+          "type": "String"
+        }
+      }
+    },
+    "habitsLeft": "{count, plural, =0{All habits done for today} =1{One habit left today} other{{count} habits left today}}",
+    "@habitsLeft": {
+      "placeholders": {
+        "count": {
+          "type": "int"
+        }
+      }
+    },
+    "streakDays": "{count, plural, =1{1 day streak} other{{count} day streak}}",
+    "@streakDays": {
+      "placeholders": {
+        "count": {
+          "type": "int"
+        }
+      }
+    },
+    "howAreYouFeeling": "How are you feeling?",
+    "addHabit": "Add habit",
+    "cancel": "Cancel",
+    "navToday": "Today",
+    "navJournal": "Journal",
+    "navStats": "Stats",
+    "navSettings": "Settings"
+  }
