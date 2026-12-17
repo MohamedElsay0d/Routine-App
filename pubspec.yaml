@@ -9,9 +9,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  flutter_localizations:
-    sdk: flutter
-  intl: ^0.20.3
+  hive_ce: ^2.25.0
+  hive_ce_flutter: ^2.6.2
 
 dev_dependencies:
   flutter_test:
