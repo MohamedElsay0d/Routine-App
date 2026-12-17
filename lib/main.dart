@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:routine_app/core/storage/app_storage.dart';
 import 'package:routine_app/core/theme/app_theme.dart';
 import 'package:routine_app/features/dev/kitchen_sink_screen.dart';
 import 'package:routine_app/core/l10n/app_localizations.dart';
+import 'package:routine_app/features/habits/data/habit_repo.dart';
+import 'package:routine_app/features/today/presentation/today_view_model.dart';
 
 Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized;
+  WidgetsFlutterBinding.ensureInitialized();
   await AppStorage.init();
   runApp(const RoutineApp());
 }
@@ -40,16 +43,19 @@ class _RoutineAppState extends State<RoutineApp> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(    
-      onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
-      debugShowCheckedModeBanner: false,
-      supportedLocales: AppLocalizations.supportedLocales,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      locale: _locale,
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      themeMode: _themeMode,
-      home: KitchenSinkScreen(onToggleTheme: _toggleTheme , onToggleLocale:_toggleLocale),
+    return ChangeNotifierProvider(
+      create: (_) => TodayViewModel(HabitRepo()),
+      child: MaterialApp(    
+        onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+        debugShowCheckedModeBanner: false,
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        locale: _locale,
+        theme: AppTheme.light,
+        darkTheme: AppTheme.dark,
+        themeMode: _themeMode,
+        home: KitchenSinkScreen(onToggleTheme: _toggleTheme , onToggleLocale:_toggleLocale),
+      ),
     );
   }
 }
