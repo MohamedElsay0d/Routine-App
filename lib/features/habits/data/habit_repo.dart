@@ -8,7 +8,7 @@ import 'package:routine_app/features/habits/domain/habit_model.dart';
 class HabitRepo {
   HabitRepo({Box<String>? habitsBox, Box<String>? logsBox})
     : _habitsBox = habitsBox ?? Hive.box<String>(AppStorage.habitsBoxName),
-      _habitsLogsBox = logsBox ?? Hive.box<String>(AppStorage.habitsBoxName);
+      _habitsLogsBox = logsBox ?? Hive.box<String>(AppStorage.habitLogsBox);
 
   final Box<String> _habitsBox;
   final Box<String> _habitsLogsBox;
