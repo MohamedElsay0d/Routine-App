@@ -1,0 +1,124 @@
+enum HabitIcon {
+  water,
+  meditation,
+  walk,
+  reading,
+  sleep,
+  journal,
+  workout,
+  healthyEating,
+}
+
+class HabitModel {
+
+  const HabitModel({
+    required this.id,
+    required this.title,
+    required this.icon,
+    required this.accentIndex,
+    required this.weekDays,
+    required this.createdAt,
+    this.remainderMinutes,
+    this.notes,
+  });
+
+  final String id;
+  final String title;
+  final HabitIcon icon;
+  final int accentIndex;
+  final Set<int> weekDays;
+  final int? remainderMinutes;
+  final String? notes;
+  final DateTime createdAt;
+  bool isScheduledOn(DateTime date) => weekDays.contains(date.weekday);
+
+  HabitModel copyWith({
+    String? id,
+    String? title,
+    HabitIcon? icon,
+    int? accentIndex,
+    Set<int>? weekdays,
+    int? reminderMinutes,
+    String? notes,
+    DateTime? createdAt,
+  }) {
+    return HabitModel(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      icon: icon ?? this.icon,
+      accentIndex: accentIndex ?? this.accentIndex,
+      weekDays: weekdays ?? weekDays,
+      remainderMinutes: reminderMinutes ?? remainderMinutes,
+      notes: notes ?? this.notes,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    final sortedWeekdays = weekDays.toList()..sort();
+    return <String, dynamic>{
+      'id': id,
+      'title': title,
+      'icon': icon.name,
+      'accentIndex': accentIndex,
+      'weekdays': sortedWeekdays,
+      'reminderMinutes': remainderMinutes,
+      'notes': notes,
+      'createdAt': createdAt.toUtc().toIso8601String(),
+    };
+  }
+
+  factory HabitModel.fromJson(Map<String, dynamic> json) {
+    return HabitModel(
+      id: json['id'] as String,
+      title: json['title'] as String,
+      icon: HabitIcon.values.firstWhere(
+        (value) => value.name == json['icon'],
+        orElse: () => HabitIcon.water,
+      ),
+      accentIndex: json['accentIndex'] as int? ?? 0,
+      weekDays: ((json['weekdays'] as List<dynamic>?) ?? const <dynamic>[])
+          .map((value) => value as int)
+          .toSet(),
+      remainderMinutes: json['reminderMinutes'] as int?,
+      notes: json['notes'] as String?,
+      createdAt: DateTime.parse(json['createdAt'] as String),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        other is HabitModel &&
+            other.id == id &&
+            other.title == title &&
+            other.icon == icon &&
+            other.accentIndex == accentIndex &&
+            _sameWeekdays(other.weekDays) &&
+            other.remainderMinutes == remainderMinutes &&
+            other.notes == notes &&
+            other.createdAt == createdAt;
+  }
+
+  bool _sameWeekdays(Set<int> other) {
+    return weekDays.length == other.length && weekDays.containsAll(other);
+  }
+
+  @override
+  int get hashCode {
+    final sortedWeekdays = weekDays.toList()..sort();
+    return Object.hash(
+      id,
+      title,
+      icon,
+      accentIndex,
+      Object.hashAll(sortedWeekdays),
+      remainderMinutes,
+      notes,
+      createdAt,
+    );
+  }
+
+  @override
+  String toString() => 'Habit($id, $title)';
+}

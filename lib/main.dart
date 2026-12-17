@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:routine_app/core/storage/app_storage.dart';
 import 'package:routine_app/core/theme/app_theme.dart';
 import 'package:routine_app/features/dev/kitchen_sink_screen.dart';
 
-void main() => runApp(const RoutineApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized;
+  await AppStorage.init();
+  runApp(const RoutineApp());
+}
 
 class RoutineApp extends StatefulWidget {
   const RoutineApp({super.key});
