@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:routine_app/core/l10n/app_localizations.dart';
 import 'package:routine_app/core/theme/app_palette.dart';
 import 'package:routine_app/core/theme/app_radius.dart';
 import 'package:routine_app/core/theme/app_spacing.dart';
@@ -8,9 +9,14 @@ import 'package:routine_app/core/theme/app_spacing.dart';
 /// Goal: prove the tokens are wired correctly. Every color here comes from
 /// `Theme.of(context)` (ColorScheme or AppPalette) - no hex values.
 class KitchenSinkScreen extends StatefulWidget {
-  const KitchenSinkScreen({required this.onToggleTheme, super.key});
+  const KitchenSinkScreen({
+    required this.onToggleTheme,
+    required this.onToggleLocale,
+    super.key,
+  });
 
   final VoidCallback onToggleTheme;
+  final VoidCallback onToggleLocale;
 
   @override
   State<KitchenSinkScreen> createState() => _KitchenSinkScreenState();
@@ -76,12 +82,18 @@ class _KitchenSinkScreenState extends State<KitchenSinkScreen> {
     final scheme = theme.colorScheme;
     final text = theme.textTheme;
     final palette = theme.extension<AppPalette>()!;
+    final l10n = AppLocalizations.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
     return Scaffold(
       appBar: AppBar(
         title: const Text('Kitchen Sink'),
         actions: <Widget>[
+          IconButton(
+            onPressed: widget.onToggleLocale,
+            tooltip: 'Language',
+            icon: const Icon(Icons.translate),
+          ),
           IconButton(
             onPressed: widget.onToggleTheme,
             tooltip: 'Toggle theme',
@@ -100,6 +112,44 @@ class _KitchenSinkScreenState extends State<KitchenSinkScreen> {
           AppSpacing.space40 * 2,
         ),
         children: <Widget>[
+          _Section(
+            title: 'LOCALIZATION',
+            child: Card(
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.space16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(l10n.appTitle, style: text.titleLarge),
+                    const SizedBox(height: AppSpacing.space4),
+                    Text(
+                      l10n.appTagline,
+                      style: text.bodyMedium?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.space12),
+                    Text(l10n.todayGreeting('Mohamed'), style: text.bodyMedium),
+                    Text(l10n.habitsLeft(2), style: text.bodyMedium),
+                    Text(l10n.streakDays(7), style: text.bodyMedium),
+                    Text(l10n.howAreYouFeeling, style: text.bodyMedium),
+                    const SizedBox(height: AppSpacing.space12),
+                    Wrap(
+                      spacing: AppSpacing.space8,
+                      runSpacing: AppSpacing.space8,
+                      children: <Widget>[
+                        Chip(label: Text(l10n.navToday)),
+                        Chip(label: Text(l10n.navJournal)),
+                        Chip(label: Text(l10n.navStats)),
+                        Chip(label: Text(l10n.navSettings)),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.space32),
           // ===== TODAY PREVIEW =====
           _Section(
             title: 'TODAY PREVIEW',
@@ -108,7 +158,7 @@ class _KitchenSinkScreenState extends State<KitchenSinkScreen> {
               children: <Widget>[
                 Text('YOUR ROUTINE', style: text.labelSmall),
                 const SizedBox(height: AppSpacing.space4),
-                Text('Good morning, Mohamed', style: text.headlineSmall),
+                Text(l10n.todayGreeting('Mohamed'), style: text.headlineSmall),
                 const SizedBox(height: AppSpacing.space4),
                 Text(
                   'Small steps, every day.',
