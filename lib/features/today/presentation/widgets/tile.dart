@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:routine_app/core/theme/app_radius.dart';
 import 'package:routine_app/core/theme/app_spacing.dart';
 import 'package:routine_app/features/habits/domain/habit_model.dart';
+import 'package:routine_app/features/habits/habit_icon_data.dart';
 
 class Tile extends StatelessWidget {
   const Tile({
@@ -45,7 +46,7 @@ class Tile extends StatelessWidget {
                   borderRadius: BorderRadius.circular(AppRadius.input),
                 ),
                 child: Icon(
-                  _habitIcon(habit.icon),
+                  habitIconData(habit.icon),
                   size: 20,
                   color: scheme.onSurface,
                 ),
@@ -85,23 +86,3 @@ class Tile extends StatelessWidget {
   }
 }
 
-IconData _habitIcon(HabitIcon icon) {
-  switch (icon) {
-    case HabitIcon.water:
-      return Icons.water_drop_outlined;
-    case HabitIcon.meditation:
-      return Icons.self_improvement;
-    case HabitIcon.walk:
-      return Icons.wb_sunny_outlined;
-    case HabitIcon.reading:
-      return Icons.menu_book_outlined;
-    case HabitIcon.sleep:
-      return Icons.bedtime_outlined;
-    case HabitIcon.journal:
-      return Icons.edit_note_outlined;
-    case HabitIcon.workout:
-      return Icons.fitness_center_outlined;
-    case HabitIcon.healthyEating:
-      return Icons.eco_outlined;
-  }
-}

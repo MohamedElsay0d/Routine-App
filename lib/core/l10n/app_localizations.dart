@@ -289,6 +289,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save check-in'**
   String get saveCheckIn;
+
+  /// No description provided for @stepOfTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}'**
+  String stepOfTotal(int step, int total);
+
+  /// No description provided for @makeItYours.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it yours'**
+  String get makeItYours;
+
+  /// No description provided for @makeItYoursSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a name, an icon, and a color for your habit.'**
+  String get makeItYoursSubtitle;
+
+  /// No description provided for @habitNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit name'**
+  String get habitNameLabel;
+
+  /// No description provided for @habitNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Evening stretch'**
+  String get habitNameHint;
+
+  /// No description provided for @chooseIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an icon'**
+  String get chooseIcon;
+
+  /// No description provided for @chooseColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a color'**
+  String get chooseColor;
+
+  /// No description provided for @continueAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueAction;
+
+  /// No description provided for @findYourRhythm.
+  ///
+  /// In en, this message translates to:
+  /// **'Find your rhythm'**
+  String get findYourRhythm;
+
+  /// No description provided for @findYourRhythmSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how often you want to make time for this habit.'**
+  String get findYourRhythmSubtitle;
+
+  /// No description provided for @frequencyDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get frequencyDaily;
+
+  /// No description provided for @frequencySpecificDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Specific days'**
+  String get frequencySpecificDays;
+
+  /// No description provided for @frequencyTimesPerWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'X times per week'**
+  String get frequencyTimesPerWeek;
+
+  /// No description provided for @timesPerWeekLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 time per week} other{{count} times per week}}'**
+  String timesPerWeekLabel(int count);
+
+  /// No description provided for @chooseDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose days'**
+  String get chooseDays;
+
+  /// No description provided for @weekdayMon.
+  ///
+  /// In en, this message translates to:
+  /// **'Mon'**
+  String get weekdayMon;
+
+  /// No description provided for @weekdayTue.
+  ///
+  /// In en, this message translates to:
+  /// **'Tue'**
+  String get weekdayTue;
+
+  /// No description provided for @weekdayWed.
+  ///
+  /// In en, this message translates to:
+  /// **'Wed'**
+  String get weekdayWed;
+
+  /// No description provided for @weekdayThu.
+  ///
+  /// In en, this message translates to:
+  /// **'Thu'**
+  String get weekdayThu;
+
+  /// No description provided for @weekdayFri.
+  ///
+  /// In en, this message translates to:
+  /// **'Fri'**
+  String get weekdayFri;
+
+  /// No description provided for @weekdaySat.
+  ///
+  /// In en, this message translates to:
+  /// **'Sat'**
+  String get weekdaySat;
+
+  /// No description provided for @weekdaySun.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun'**
+  String get weekdaySun;
+
+  /// No description provided for @makeTimeForIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Make time for it'**
+  String get makeTimeForIt;
+
+  /// No description provided for @makeTimeForItSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A gentle reminder can help you get started.'**
+  String get makeTimeForItSubtitle;
+
+  /// No description provided for @remindMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me'**
+  String get remindMe;
+
+  /// No description provided for @reminderTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder time'**
+  String get reminderTime;
+
+  /// No description provided for @startDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get startDate;
+
+  /// No description provided for @starts.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts'**
+  String get starts;
+
+  /// No description provided for @keepItFlexible.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it flexible'**
+  String get keepItFlexible;
+
+  /// No description provided for @keepItFlexibleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change the time or turn off the reminder from habit details.'**
+  String get keepItFlexibleBody;
+
+  /// No description provided for @saveHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Save habit'**
+  String get saveHabit;
 }
 
 class _AppLocalizationsDelegate

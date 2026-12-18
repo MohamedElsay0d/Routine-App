@@ -1,0 +1,163 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:routine_app/core/l10n/app_localizations.dart';
+import 'package:routine_app/core/theme/app_radius.dart';
+import 'package:routine_app/core/theme/app_spacing.dart';
+
+class AddHabitScreen extends StatefulWidget {
+  const AddHabitScreen({super.key});
+
+  @override
+  State<AddHabitScreen> createState() => _AddHabitScreenState();
+}
+
+class _AddHabitScreenState extends State<AddHabitScreen> {
+  static const int _totalSteps = 3;
+
+  int _step = 0;
+
+  void _handleBack() {
+    if (_step > 0) {
+      setState(() => _step -= 1);
+    } else {
+      context.pop();
+    }
+  }
+
+  void _nextStep() {
+    setState(() => _step += 1);
+  }
+
+  void _saveHabit() {
+    // TODO: build the HabitModel, save it, and pop back to Today.
+    context.pop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final text = theme.textTheme;
+    final l10n = AppLocalizations.of(context);
+
+    final titles = <String>[
+      l10n.makeItYours,
+      l10n.findYourRhythm,
+      l10n.makeTimeForIt,
+    ];
+    final subtitles = <String>[
+      l10n.makeItYoursSubtitle,
+      l10n.findYourRhythmSubtitle,
+      l10n.makeTimeForItSubtitle,
+    ];
+
+    return PopScope(
+      canPop: _step == 0,
+      onPopInvokedWithResult: (bool didPop, Object? result) {
+        if (!didPop && _step > 0) {
+          setState(() => _step -= 1);
+        }
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          leading: IconButton(
+            onPressed: _handleBack,
+            icon: const Icon(Icons.arrow_back),
+          ),
+          title: Text(l10n.addHabit),
+        ),
+        body: SafeArea(
+          top: false,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.space20,
+                  AppSpacing.space8,
+                  AppSpacing.space20,
+                  0,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      spacing: AppSpacing.space8,
+                      children: [
+                        for (var i = 0; i < _totalSteps; i++)
+                          Expanded(
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 200),
+                              height: 4,
+                              decoration: BoxDecoration(
+                                color: i <= _step
+                                    ? scheme.primary
+                                    : scheme.outlineVariant,
+                                borderRadius: BorderRadius.circular(
+                                  AppRadius.full,
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: AppSpacing.space8),
+                    Text(
+                      l10n.stepOfTotal(_step + 1, _totalSteps),
+                      style: text.labelSmall?.copyWith(
+                        color: scheme.primary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpacing.space20,
+                    AppSpacing.space24,
+                    AppSpacing.space20,
+                    AppSpacing.space24,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(titles[_step], style: text.headlineMedium),
+                      const SizedBox(height: AppSpacing.space8),
+                      Text(
+                        subtitles[_step],
+                        style: text.bodyMedium?.copyWith(
+                          color: scheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.space20,
+                  AppSpacing.space12,
+                  AppSpacing.space20,
+                  AppSpacing.space20,
+                ),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: FilledButton(
+                    onPressed: _step < _totalSteps - 1 ? _nextStep : _saveHabit,
+                    child: Text(
+                      _step < _totalSteps - 1
+                          ? l10n.continueAction
+                          : l10n.saveHabit,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
