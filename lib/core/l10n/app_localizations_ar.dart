@@ -251,4 +251,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get saveHabit => 'احفظ العادة';
+
+  @override
+  String get habitNameRequired => 'اكتب اسم العادة الأول';
+
+  @override
+  String get chooseAtLeastOneDay => 'اختار يوم واحد على الأقل';
 }

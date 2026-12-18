@@ -45,4 +45,10 @@ class TodayViewModel extends ChangeNotifier {
     _completedIds = _repo.completedIdsOn(_today);
     notifyListeners();
   }
+
+    Future<void> addHabit(HabitModel habit) async {
+    await _repo.addHabit(habit);
+    _habits = _repo.getHabits();
+    notifyListeners();
+  }
 }

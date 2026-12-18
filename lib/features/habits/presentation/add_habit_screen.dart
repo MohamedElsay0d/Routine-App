@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 import 'package:routine_app/core/l10n/app_localizations.dart';
 import 'package:routine_app/core/theme/app_radius.dart';
 import 'package:routine_app/core/theme/app_spacing.dart';
@@ -8,6 +9,7 @@ import 'package:routine_app/features/habits/domain/habit_model.dart';
 import 'package:routine_app/features/habits/presentation/step_one_form.dart';
 import 'package:routine_app/features/habits/presentation/step_three_form.dart';
 import 'package:routine_app/features/habits/presentation/step_two_form.dart';
+import 'package:routine_app/features/today/presentation/today_view_model.dart';
 
 class AddHabitScreen extends StatefulWidget {
   const AddHabitScreen({super.key});
@@ -50,8 +52,35 @@ class _AddHabitScreenState extends State<AddHabitScreen> {
     setState(() => _step += 1);
   }
 
-  void _saveHabit() {
-    // TODO: build the HabitModel, save it, and pop back to Today.
+  Future<void> _saveHabit() async {
+    final l10n = AppLocalizations.of(context);
+    final String title = _nameController.text.trim();
+    if (title.isEmpty) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.habitNameRequired)));
+      return;
+    }
+    if (_frequency == HabitFrequency.specificDays && _weekDays.isEmpty) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.chooseAtLeastOneDay)));
+      return;
+    }
+    final Set<int> weekDays = _frequency == HabitFrequency.daily
+        ? <int>{1, 2, 3, 4, 5, 6, 7}
+        : Set<int>.of(_weekDays);
+    final HabitModel habit = HabitModel(
+      id: DateTime.now().microsecondsSinceEpoch.toString(),
+      title: title,
+      icon: _icon,
+      accentIndex: _accentIndex,
+      weekDays: weekDays,
+      createdAt: _startDate,
+      remainderMinutes: _reminderEnabled
+          ? _reminderTime.hour * 60 + _reminderTime.minute
+          : null,
+    );
+    await context.read<TodayViewModel>().addHabit(habit);
+    if (!mounted) return;
     context.pop();
   }
 

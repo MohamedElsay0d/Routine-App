@@ -62,5 +62,7 @@
     "starts": "يبدأ",
     "keepItFlexible": "خليها مرنة",
     "keepItFlexibleBody": "تقدر تغيّر الوقت أو تقفل التذكير من تفاصيل العادة.",
-    "saveHabit": "احفظ العادة"
+    "saveHabit": "احفظ العادة",
+    "habitNameRequired": "اكتب اسم العادة الأول",
+    "chooseAtLeastOneDay": "اختار يوم واحد على الأقل"
   }

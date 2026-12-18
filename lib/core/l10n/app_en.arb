@@ -117,5 +117,7 @@
     "starts": "Starts",
     "keepItFlexible": "Keep it flexible",
     "keepItFlexibleBody": "You can change the time or turn off the reminder from habit details.",
-    "saveHabit": "Save habit"
+    "saveHabit": "Save habit",
+    "habitNameRequired": "Please enter a habit name",
+    "chooseAtLeastOneDay": "Choose at least one day"
   }

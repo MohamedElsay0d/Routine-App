@@ -475,6 +475,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save habit'**
   String get saveHabit;
+
+  /// No description provided for @habitNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a habit name'**
+  String get habitNameRequired;
+
+  /// No description provided for @chooseAtLeastOneDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one day'**
+  String get chooseAtLeastOneDay;
 }
 
 class _AppLocalizationsDelegate
