@@ -5,6 +5,7 @@ import 'package:routine_app/core/theme/app_radius.dart';
 import 'package:routine_app/core/theme/app_spacing.dart';
 import 'package:routine_app/features/habits/domain/habit_model.dart';
 import 'package:routine_app/features/habits/presentation/step_one_form.dart';
+import 'package:routine_app/features/habits/presentation/step_two_form.dart';
 
 class AddHabitScreen extends StatefulWidget {
   const AddHabitScreen({super.key});
@@ -20,6 +21,12 @@ class _AddHabitScreenState extends State<AddHabitScreen> {
   final TextEditingController _nameController = TextEditingController();
   HabitIcon _icon = HabitIcon.leaf;
   int _accentIndex = 0;
+  HabitFrequency _frequency = HabitFrequency.daily;
+    final Set<int> _weekDays = <int>{
+    DateTime.monday,
+    DateTime.wednesday,
+    DateTime.friday,
+  };
   @override
   void dispose() {
     _nameController.dispose();
@@ -141,7 +148,7 @@ class _AddHabitScreenState extends State<AddHabitScreen> {
                           color: scheme.onSurfaceVariant,
                         ),
                       ),
-                      // Screen One 
+                      // Screen One
                       if (_step == 0) ...[
                         const SizedBox(height: AppSpacing.space24),
                         StepOneForm(
@@ -153,6 +160,25 @@ class _AddHabitScreenState extends State<AddHabitScreen> {
                           }),
                           onAccentSelected: (int index) => setState(() {
                             _accentIndex = index;
+                          }),
+                        ),
+                      ],
+                      // Screen Two
+                      if (_step == 1) ...[
+                        const SizedBox(height: AppSpacing.space24),
+                        StepTwoForm(
+                          frequency: _frequency,
+                          onFrequencyChanged: (HabitFrequency value) =>
+                              setState(() {
+                                _frequency = value;
+                              }),
+                           weekDays: _weekDays,
+                          onWeekDayToggled: (int day) => setState(() {
+                            if (_weekDays.contains(day)) {
+                              _weekDays.remove(day);
+                            } else {
+                              _weekDays.add(day);
+                            }
                           }),
                         ),
                       ],
