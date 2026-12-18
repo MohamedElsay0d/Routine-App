@@ -5,6 +5,7 @@ import 'package:routine_app/core/theme/app_radius.dart';
 import 'package:routine_app/core/theme/app_spacing.dart';
 import 'package:routine_app/features/habits/domain/habit_model.dart';
 import 'package:routine_app/features/habits/presentation/step_one_form.dart';
+import 'package:routine_app/features/habits/presentation/step_three_form.dart';
 import 'package:routine_app/features/habits/presentation/step_two_form.dart';
 
 class AddHabitScreen extends StatefulWidget {
@@ -22,11 +23,13 @@ class _AddHabitScreenState extends State<AddHabitScreen> {
   HabitIcon _icon = HabitIcon.leaf;
   int _accentIndex = 0;
   HabitFrequency _frequency = HabitFrequency.daily;
-    final Set<int> _weekDays = <int>{
+  final Set<int> _weekDays = <int>{
     DateTime.monday,
     DateTime.wednesday,
     DateTime.friday,
   };
+  bool _reminderEnabled = true;
+  TimeOfDay _reminderTime = const TimeOfDay(hour: 19, minute: 30);
   @override
   void dispose() {
     _nameController.dispose();
@@ -48,6 +51,17 @@ class _AddHabitScreenState extends State<AddHabitScreen> {
   void _saveHabit() {
     // TODO: build the HabitModel, save it, and pop back to Today.
     context.pop();
+  }
+
+  Future<void> _pickReminderTime() async {
+    final TimeOfDay? picked = await showTimePicker(
+      context: context,
+      initialTime: _reminderTime,
+    );
+    if (!mounted || picked == null) return;
+    setState(() {
+      _reminderTime = picked;
+    });
   }
 
   @override
@@ -172,7 +186,7 @@ class _AddHabitScreenState extends State<AddHabitScreen> {
                               setState(() {
                                 _frequency = value;
                               }),
-                           weekDays: _weekDays,
+                          weekDays: _weekDays,
                           onWeekDayToggled: (int day) => setState(() {
                             if (_weekDays.contains(day)) {
                               _weekDays.remove(day);
@@ -180,6 +194,18 @@ class _AddHabitScreenState extends State<AddHabitScreen> {
                               _weekDays.add(day);
                             }
                           }),
+                        ),
+                      ],
+                      // Screen Three
+                      if (_step == 2) ...[
+                        const SizedBox(height: AppSpacing.space24),
+                        StepThreeForm(
+                          reminderEnabled: _reminderEnabled,
+                          onReminderChanged: (bool value) => setState(() {
+                            _reminderEnabled = value;
+                          }),
+                          onReminderTimeTap: _pickReminderTime,
+                          reminderTime: _reminderTime,
                         ),
                       ],
                     ],
