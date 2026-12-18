@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:routine_app/core/theme/app_radius.dart';
 import 'package:routine_app/core/theme/app_spacing.dart';
 import 'package:routine_app/features/habits/domain/habit_model.dart';
-import 'package:routine_app/features/habits/habit_icon_data.dart';
+import 'package:routine_app/features/habits/presentation/widgets/habit_icon_data.dart';
 
 class Tile extends StatelessWidget {
   const Tile({
