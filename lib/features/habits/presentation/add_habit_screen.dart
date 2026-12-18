@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:routine_app/core/l10n/app_localizations.dart';
 import 'package:routine_app/core/theme/app_radius.dart';
 import 'package:routine_app/core/theme/app_spacing.dart';
+import 'package:routine_app/features/habits/domain/habit_model.dart';
+import 'package:routine_app/features/habits/presentation/step_one_form.dart';
 
 class AddHabitScreen extends StatefulWidget {
   const AddHabitScreen({super.key});
@@ -15,6 +17,14 @@ class _AddHabitScreenState extends State<AddHabitScreen> {
   static const int _totalSteps = 3;
 
   int _step = 0;
+  final TextEditingController _nameController = TextEditingController();
+  HabitIcon _icon = HabitIcon.leaf;
+  int _accentIndex = 0;
+  @override
+  void dispose() {
+    _nameController.dispose();
+    super.dispose();
+  }
 
   void _handleBack() {
     if (_step > 0) {
@@ -131,6 +141,21 @@ class _AddHabitScreenState extends State<AddHabitScreen> {
                           color: scheme.onSurfaceVariant,
                         ),
                       ),
+                      // Screen One 
+                      if (_step == 0) ...[
+                        const SizedBox(height: AppSpacing.space24),
+                        StepOneForm(
+                          nameController: _nameController,
+                          selectedIcon: _icon,
+                          selectedAccentIndex: _accentIndex,
+                          onIconSelected: (HabitIcon icon) => setState(() {
+                            _icon = icon;
+                          }),
+                          onAccentSelected: (int index) => setState(() {
+                            _accentIndex = index;
+                          }),
+                        ),
+                      ],
                     ],
                   ),
                 ),
