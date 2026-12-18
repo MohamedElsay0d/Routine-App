@@ -11,5 +11,16 @@
     "navToday": "النهارده",
     "navJournal": "اليوميات",
     "navStats": "الإحصائيات",
-    "navSettings": "الإعدادات"
+    "navSettings": "الإعدادات",
+    "goodMorning": "صباح الخير",
+    "todaySubtitle": "تقدّم صغير لا يزال تقدّمًا.",
+    "dailyProgress": "التقدم اليومي",
+    "progressStart": "بداية جديدة",
+    "progressSteady": "تقدّم ثابت",
+    "progressDone": "خلصت النهارده",
+    "habitsCheckedOff": "{count, plural, =0{لسه ما أنجزتش حاجة} =1{أنجزت عادة واحدة} =2{أنجزت عادتين} few{أنجزت {count} عادات} many{أنجزت {count} عادة} other{أنجزت {count} عادة}}",
+    "progressOf": "{completed} من {total}",
+    "yourHabits": "عاداتك",
+    "noHabitsYet": "لسه مفيش عادات",
+    "noHabitsSubtitle": "عادة صغيرة واحدة بداية كويسة."
   }

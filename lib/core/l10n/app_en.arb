@@ -32,5 +32,33 @@
     "navToday": "Today",
     "navJournal": "Journal",
     "navStats": "Stats",
-    "navSettings": "Settings"
+    "navSettings": "Settings",
+    "goodMorning": "Good morning",
+    "todaySubtitle": "A little progress is still progress.",
+    "dailyProgress": "DAILY PROGRESS",
+    "progressStart": "A fresh start",
+    "progressSteady": "Steady progress",
+    "progressDone": "All done today",
+    "habitsCheckedOff": "{count, plural, =0{No habits checked off yet} =1{1 habit checked off} other{{count} habits checked off}}",
+    "@habitsCheckedOff": {
+      "placeholders": {
+        "count": {
+          "type": "int"
+        }
+      }
+    },
+    "progressOf": "{completed} of {total}",
+    "@progressOf": {
+      "placeholders": {
+        "completed": {
+          "type": "int"
+        },
+        "total": {
+          "type": "int"
+        }
+      }
+    },
+    "yourHabits": "Your habits",
+    "noHabitsYet": "No habits yet",
+    "noHabitsSubtitle": "One small habit is a good place to start."
   }

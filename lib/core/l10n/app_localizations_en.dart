@@ -63,4 +63,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navSettings => 'Settings';
+
+  @override
+  String get goodMorning => 'Good morning';
+
+  @override
+  String get todaySubtitle => 'A little progress is still progress.';
+
+  @override
+  String get dailyProgress => 'DAILY PROGRESS';
+
+  @override
+  String get progressStart => 'A fresh start';
+
+  @override
+  String get progressSteady => 'Steady progress';
+
+  @override
+  String get progressDone => 'All done today';
+
+  @override
+  String habitsCheckedOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count habits checked off',
+      one: '1 habit checked off',
+      zero: 'No habits checked off yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressOf(int completed, int total) {
+    return '$completed of $total';
+  }
+
+  @override
+  String get yourHabits => 'Your habits';
+
+  @override
+  String get noHabitsYet => 'No habits yet';
+
+  @override
+  String get noHabitsSubtitle => 'One small habit is a good place to start.';
 }

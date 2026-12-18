@@ -16,6 +16,7 @@ class TodayViewModel extends ChangeNotifier {
   final DateTime _today;
   List<HabitModel> _habits = const <HabitModel>[];
   Set<String> _completedIds = <String>{};
+    DateTime get today => _today;
 
   List<HabitModel> get habits => _habits;
   Set<String> get completedIds => _completedIds;

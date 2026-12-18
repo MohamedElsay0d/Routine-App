@@ -69,4 +69,51 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get navSettings => 'الإعدادات';
+
+  @override
+  String get goodMorning => 'صباح الخير';
+
+  @override
+  String get todaySubtitle => 'تقدّم صغير لا يزال تقدّمًا.';
+
+  @override
+  String get dailyProgress => 'التقدم اليومي';
+
+  @override
+  String get progressStart => 'بداية جديدة';
+
+  @override
+  String get progressSteady => 'تقدّم ثابت';
+
+  @override
+  String get progressDone => 'خلصت النهارده';
+
+  @override
+  String habitsCheckedOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'أنجزت $count عادة',
+      many: 'أنجزت $count عادة',
+      few: 'أنجزت $count عادات',
+      two: 'أنجزت عادتين',
+      one: 'أنجزت عادة واحدة',
+      zero: 'لسه ما أنجزتش حاجة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressOf(int completed, int total) {
+    return '$completed من $total';
+  }
+
+  @override
+  String get yourHabits => 'عاداتك';
+
+  @override
+  String get noHabitsYet => 'لسه مفيش عادات';
+
+  @override
+  String get noHabitsSubtitle => 'عادة صغيرة واحدة بداية كويسة.';
 }
