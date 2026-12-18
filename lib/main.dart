@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:routine_app/core/router/app_router.dart';
 import 'package:routine_app/core/storage/app_storage.dart';
 import 'package:routine_app/core/theme/app_theme.dart';
 import 'package:routine_app/core/l10n/app_localizations.dart';
@@ -81,6 +82,13 @@ class _RoutineAppState extends State<RoutineApp> {
   ThemeMode _themeMode = ThemeMode.light;
   Locale _locale = const Locale('ar');
 
+  @override
+  void initState() {
+    super.initState();
+    AppRouter.onToggleTheme = _toggleTheme;
+    AppRouter.onToggleLocale = _toggleLocale;
+  }
+
   void _toggleTheme() {
     setState(() {
       _themeMode = _themeMode == ThemeMode.light
@@ -100,7 +108,8 @@ class _RoutineAppState extends State<RoutineApp> {
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
       create: (_) => TodayViewModel(HabitRepo()),
-      child: MaterialApp(    
+      child: MaterialApp.router(
+        routerConfig: AppRouter.router,    
         onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
         debugShowCheckedModeBanner: false,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -109,7 +118,6 @@ class _RoutineAppState extends State<RoutineApp> {
         theme: AppTheme.light,
         darkTheme: AppTheme.dark,
         themeMode: _themeMode,
-        home: TodayScreen(onToggleTheme: _toggleTheme , onToggleLocale:_toggleLocale),
       ),
     );
   }

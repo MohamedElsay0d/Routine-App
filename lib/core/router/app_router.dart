@@ -1,0 +1,79 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:routine_app/core/router/app_shell.dart';
+import 'package:routine_app/features/journal/presentation/journal_screen.dart';
+import 'package:routine_app/features/setting/presentation/settings_screen.dart';
+import 'package:routine_app/features/stats/presentation/stats_screen.dart';
+import 'package:routine_app/features/today/presentation/today_screen.dart';
+
+abstract final class AppRoutes {
+  static const String today = '/today';
+  static const String journal = '/journal';
+  static const String stats = '/stats';
+  static const String settings = '/settings';
+}
+
+final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>();
+
+abstract final class AppRouter {
+  // TODO: dev-only toggles fed by main.dart until the Settings screen exists.
+  static VoidCallback? onToggleTheme;
+  static VoidCallback? onToggleLocale;
+
+  static final GoRouter router = GoRouter(
+    navigatorKey: _rootNavigatorKey,
+    initialLocation: AppRoutes.today,
+    routes: [
+      StatefulShellRoute.indexedStack(
+        builder: (
+          BuildContext context,
+          GoRouterState state,
+          StatefulNavigationShell navigationShell,
+        ) {
+          return AppShell(navigationShell: navigationShell);
+        },
+        branches: <StatefulShellBranch>[
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.today,
+                builder: (BuildContext context, GoRouterState state) =>
+                    TodayScreen(
+                      onToggleTheme: () => AppRouter.onToggleTheme?.call(),
+                      onToggleLocale: () => AppRouter.onToggleLocale?.call(),
+                    ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.journal,
+                builder: (BuildContext context, GoRouterState state) =>
+                    const JournalScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.stats,
+                builder: (BuildContext context, GoRouterState state) =>
+                    const StatsScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.settings,
+                builder: (BuildContext context, GoRouterState state) =>
+                    const SettingsScreen(),
+              ),
+            ],
+          ),
+        ],
+      ),
+    ],
+  );
+}
