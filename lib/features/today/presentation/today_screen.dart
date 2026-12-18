@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:routine_app/core/l10n/app_localizations.dart';
+import 'package:routine_app/core/router/app_router.dart';
 import 'package:routine_app/core/theme/app_palette.dart';
 import 'package:routine_app/core/theme/app_spacing.dart';
 import 'package:routine_app/features/mood/presentation/mood_check_in_sheet.dart';
@@ -63,7 +65,13 @@ class TodayScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.space20),
-                Expanded(child: EmptyHabits(onAddHabit: () {})),
+                Expanded(
+                  child: EmptyHabits(
+                    onAddHabit: () {
+                      context.push(AppRoutes.addHabit);
+                    },
+                  ),
+                ),
               ],
             ),
           ),
@@ -129,7 +137,7 @@ class TodayScreen extends StatelessWidget {
           ? null
           : FloatingActionButton.extended(
               onPressed: () {
-                // TODO: open Add habit screen.
+                context.push(AppRoutes.addHabit);
               },
               icon: const Icon(Icons.add),
               label: Text(l10n.addHabit),

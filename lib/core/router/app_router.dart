@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:routine_app/core/router/app_shell.dart';
+import 'package:routine_app/features/habits/presentation/add_habit_screen.dart';
 import 'package:routine_app/features/journal/presentation/journal_screen.dart';
 import 'package:routine_app/features/setting/presentation/settings_screen.dart';
 import 'package:routine_app/features/stats/presentation/stats_screen.dart';
@@ -11,6 +12,7 @@ abstract final class AppRoutes {
   static const String journal = '/journal';
   static const String stats = '/stats';
   static const String settings = '/settings';
+  static const String addHabit = '$today/add';
 }
 
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -25,13 +27,14 @@ abstract final class AppRouter {
     initialLocation: AppRoutes.today,
     routes: [
       StatefulShellRoute.indexedStack(
-        builder: (
-          BuildContext context,
-          GoRouterState state,
-          StatefulNavigationShell navigationShell,
-        ) {
-          return AppShell(navigationShell: navigationShell);
-        },
+        builder:
+            (
+              BuildContext context,
+              GoRouterState state,
+              StatefulNavigationShell navigationShell,
+            ) {
+              return AppShell(navigationShell: navigationShell);
+            },
         branches: <StatefulShellBranch>[
           StatefulShellBranch(
             routes: [
@@ -42,6 +45,14 @@ abstract final class AppRouter {
                       onToggleTheme: () => AppRouter.onToggleTheme?.call(),
                       onToggleLocale: () => AppRouter.onToggleLocale?.call(),
                     ),
+                routes: <RouteBase>[
+                  GoRoute(
+                    path: 'add',
+                    parentNavigatorKey: _rootNavigatorKey,
+                    builder: (BuildContext context, GoRouterState state) =>
+                        const AddHabitScreen(),
+                  ),
+                ],
               ),
             ],
           ),

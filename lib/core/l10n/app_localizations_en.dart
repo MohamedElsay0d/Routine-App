@@ -134,4 +134,117 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get saveCheckIn => 'Save check-in';
+
+  @override
+  String stepOfTotal(int step, int total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String get makeItYours => 'Make it yours';
+
+  @override
+  String get makeItYoursSubtitle =>
+      'Pick a name, an icon, and a color for your habit.';
+
+  @override
+  String get habitNameLabel => 'Habit name';
+
+  @override
+  String get habitNameHint => 'e.g. Evening stretch';
+
+  @override
+  String get chooseIcon => 'Choose an icon';
+
+  @override
+  String get chooseColor => 'Choose a color';
+
+  @override
+  String get continueAction => 'Continue';
+
+  @override
+  String get findYourRhythm => 'Find your rhythm';
+
+  @override
+  String get findYourRhythmSubtitle =>
+      'Choose how often you want to make time for this habit.';
+
+  @override
+  String get frequencyDaily => 'Daily';
+
+  @override
+  String get frequencySpecificDays => 'Specific days';
+
+  @override
+  String get frequencyTimesPerWeek => 'X times per week';
+
+  @override
+  String timesPerWeekLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times per week',
+      one: '1 time per week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chooseDays => 'Choose days';
+
+  @override
+  String get weekdayMon => 'Mon';
+
+  @override
+  String get weekdayTue => 'Tue';
+
+  @override
+  String get weekdayWed => 'Wed';
+
+  @override
+  String get weekdayThu => 'Thu';
+
+  @override
+  String get weekdayFri => 'Fri';
+
+  @override
+  String get weekdaySat => 'Sat';
+
+  @override
+  String get weekdaySun => 'Sun';
+
+  @override
+  String get makeTimeForIt => 'Make time for it';
+
+  @override
+  String get makeTimeForItSubtitle =>
+      'A gentle reminder can help you get started.';
+
+  @override
+  String get remindMe => 'Remind me';
+
+  @override
+  String get reminderTime => 'Reminder time';
+
+  @override
+  String get startDate => 'Start date';
+
+  @override
+  String get starts => 'Starts';
+
+  @override
+  String get keepItFlexible => 'Keep it flexible';
+
+  @override
+  String get keepItFlexibleBody =>
+      'You can change the time or turn off the reminder from habit details.';
+
+  @override
+  String get saveHabit => 'Save habit';
+
+  @override
+  String get habitNameRequired => 'Please enter a habit name';
+
+  @override
+  String get chooseAtLeastOneDay => 'Choose at least one day';
 }

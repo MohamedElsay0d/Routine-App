@@ -143,4 +143,118 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get saveCheckIn => 'سجّل حالتك';
+
+  @override
+  String stepOfTotal(int step, int total) {
+    return 'خطوة $step من $total';
+  }
+
+  @override
+  String get makeItYours => 'خلّيها على ذوقك';
+
+  @override
+  String get makeItYoursSubtitle => 'اختار اسم، أيقونة، ولون لعادتك.';
+
+  @override
+  String get habitNameLabel => 'اسم العادة';
+
+  @override
+  String get habitNameHint => 'مثلاً: تمدد قبل النوم';
+
+  @override
+  String get chooseIcon => 'اختار أيقونة';
+
+  @override
+  String get chooseColor => 'اختار لون';
+
+  @override
+  String get continueAction => 'كمّل';
+
+  @override
+  String get findYourRhythm => 'لاقي إيقاعك';
+
+  @override
+  String get findYourRhythmSubtitle =>
+      'اختار كل قد إيه عايز تخصص وقت للعادة دي.';
+
+  @override
+  String get frequencyDaily => 'كل يوم';
+
+  @override
+  String get frequencySpecificDays => 'أيام محددة';
+
+  @override
+  String get frequencyTimesPerWeek => 'X مرات في الأسبوع';
+
+  @override
+  String timesPerWeekLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مرة في الأسبوع',
+      many: '$count مرة في الأسبوع',
+      few: '$count مرات في الأسبوع',
+      two: 'مرتين في الأسبوع',
+      one: 'مرة واحدة في الأسبوع',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chooseDays => 'اختار الأيام';
+
+  @override
+  String get weekdayMon => 'اثنين';
+
+  @override
+  String get weekdayTue => 'ثلاثاء';
+
+  @override
+  String get weekdayWed => 'أربعاء';
+
+  @override
+  String get weekdayThu => 'خميس';
+
+  @override
+  String get weekdayFri => 'جمعة';
+
+  @override
+  String get weekdaySat => 'سبت';
+
+  @override
+  String get weekdaySun => 'أحد';
+
+  @override
+  String get makeTimeForIt => 'خصّص لها وقت';
+
+  @override
+  String get makeTimeForItSubtitle => 'تنبيه بسيط يساعدك تبدأ.';
+
+  @override
+  String get remindMe => 'فكّرني';
+
+  @override
+  String get reminderTime => 'وقت التذكير';
+
+  @override
+  String get startDate => 'تاريخ البدء';
+
+  @override
+  String get starts => 'يبدأ';
+
+  @override
+  String get keepItFlexible => 'خليها مرنة';
+
+  @override
+  String get keepItFlexibleBody =>
+      'تقدر تغيّر الوقت أو تقفل التذكير من تفاصيل العادة.';
+
+  @override
+  String get saveHabit => 'احفظ العادة';
+
+  @override
+  String get habitNameRequired => 'اكتب اسم العادة الأول';
+
+  @override
+  String get chooseAtLeastOneDay => 'اختار يوم واحد على الأقل';
 }

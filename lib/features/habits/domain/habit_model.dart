@@ -1,16 +1,19 @@
 enum HabitIcon {
-  water,
-  meditation,
-  walk,
-  reading,
-  sleep,
+  sun,
   journal,
-  workout,
-  healthyEating,
+  water,
+  moon,
+  leaf,
+  heart,
+  coffee,
+  flame,
+  music,
+  edit,
+  bell,
+  clock,
 }
 
 class HabitModel {
-
   const HabitModel({
     required this.id,
     required this.title,
@@ -19,6 +22,7 @@ class HabitModel {
     required this.weekDays,
     required this.createdAt,
     this.remainderMinutes,
+    this.timesPerWeek,
     this.notes,
   });
 
@@ -28,17 +32,29 @@ class HabitModel {
   final int accentIndex;
   final Set<int> weekDays;
   final int? remainderMinutes;
+  final int? timesPerWeek;
   final String? notes;
+
+  /// Also used as the habit's start date (Add habit → Step 3).
   final DateTime createdAt;
-  bool isScheduledOn(DateTime date) => weekDays.contains(date.weekday);
+
+  bool isScheduledOn(DateTime date) {
+    final day = DateTime(date.year, date.month, date.day);
+    final start = createdAt.toLocal();
+    final startDay = DateTime(start.year, start.month, start.day);
+    if (day.isBefore(startDay)) return false;
+    if (timesPerWeek != null) return true;
+    return weekDays.contains(date.weekday);
+  }
 
   HabitModel copyWith({
     String? id,
     String? title,
     HabitIcon? icon,
     int? accentIndex,
-    Set<int>? weekdays,
-    int? reminderMinutes,
+    Set<int>? weekDays,
+    int? remainderMinutes,
+    int? timesPerWeek,
     String? notes,
     DateTime? createdAt,
   }) {
@@ -47,8 +63,9 @@ class HabitModel {
       title: title ?? this.title,
       icon: icon ?? this.icon,
       accentIndex: accentIndex ?? this.accentIndex,
-      weekDays: weekdays ?? weekDays,
-      remainderMinutes: reminderMinutes ?? remainderMinutes,
+      weekDays: weekDays ?? this.weekDays,
+      remainderMinutes: remainderMinutes ?? this.remainderMinutes,
+      timesPerWeek: timesPerWeek ?? this.timesPerWeek,
       notes: notes ?? this.notes,
       createdAt: createdAt ?? this.createdAt,
     );
@@ -63,6 +80,7 @@ class HabitModel {
       'accentIndex': accentIndex,
       'weekdays': sortedWeekdays,
       'reminderMinutes': remainderMinutes,
+      'timesPerWeek': timesPerWeek,
       'notes': notes,
       'createdAt': createdAt.toUtc().toIso8601String(),
     };
@@ -74,13 +92,14 @@ class HabitModel {
       title: json['title'] as String,
       icon: HabitIcon.values.firstWhere(
         (value) => value.name == json['icon'],
-        orElse: () => HabitIcon.water,
+        orElse: () => HabitIcon.sun,
       ),
       accentIndex: json['accentIndex'] as int? ?? 0,
       weekDays: ((json['weekdays'] as List<dynamic>?) ?? const <dynamic>[])
           .map((value) => value as int)
           .toSet(),
       remainderMinutes: json['reminderMinutes'] as int?,
+      timesPerWeek: json['timesPerWeek'] as int?,
       notes: json['notes'] as String?,
       createdAt: DateTime.parse(json['createdAt'] as String),
     );
@@ -96,6 +115,7 @@ class HabitModel {
             other.accentIndex == accentIndex &&
             _sameWeekdays(other.weekDays) &&
             other.remainderMinutes == remainderMinutes &&
+            other.timesPerWeek == timesPerWeek &&
             other.notes == notes &&
             other.createdAt == createdAt;
   }
@@ -114,6 +134,7 @@ class HabitModel {
       accentIndex,
       Object.hashAll(sortedWeekdays),
       remainderMinutes,
+      timesPerWeek,
       notes,
       createdAt,
     );

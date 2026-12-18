@@ -69,5 +69,55 @@
     "moodBad": "Bad",
     "moodNoteLabel": "Note · optional",
     "moodNoteHint": "What's on your mind?",
-    "saveCheckIn": "Save check-in"
+    "saveCheckIn": "Save check-in",
+    "stepOfTotal": "Step {step} of {total}",
+    "@stepOfTotal": {
+      "placeholders": {
+        "step": {
+          "type": "int"
+        },
+        "total": {
+          "type": "int"
+        }
+      }
+    },
+    "makeItYours": "Make it yours",
+    "makeItYoursSubtitle": "Pick a name, an icon, and a color for your habit.",
+    "habitNameLabel": "Habit name",
+    "habitNameHint": "e.g. Evening stretch",
+    "chooseIcon": "Choose an icon",
+    "chooseColor": "Choose a color",
+    "continueAction": "Continue",
+    "findYourRhythm": "Find your rhythm",
+    "findYourRhythmSubtitle": "Choose how often you want to make time for this habit.",
+    "frequencyDaily": "Daily",
+    "frequencySpecificDays": "Specific days",
+    "frequencyTimesPerWeek": "X times per week",
+    "timesPerWeekLabel": "{count, plural, =1{1 time per week} other{{count} times per week}}",
+    "@timesPerWeekLabel": {
+      "placeholders": {
+        "count": {
+          "type": "int"
+        }
+      }
+    },
+    "chooseDays": "Choose days",
+    "weekdayMon": "Mon",
+    "weekdayTue": "Tue",
+    "weekdayWed": "Wed",
+    "weekdayThu": "Thu",
+    "weekdayFri": "Fri",
+    "weekdaySat": "Sat",
+    "weekdaySun": "Sun",
+    "makeTimeForIt": "Make time for it",
+    "makeTimeForItSubtitle": "A gentle reminder can help you get started.",
+    "remindMe": "Remind me",
+    "reminderTime": "Reminder time",
+    "startDate": "Start date",
+    "starts": "Starts",
+    "keepItFlexible": "Keep it flexible",
+    "keepItFlexibleBody": "You can change the time or turn off the reminder from habit details.",
+    "saveHabit": "Save habit",
+    "habitNameRequired": "Please enter a habit name",
+    "chooseAtLeastOneDay": "Choose at least one day"
   }
