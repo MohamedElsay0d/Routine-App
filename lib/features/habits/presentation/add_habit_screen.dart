@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:routine_app/core/l10n/app_localizations.dart';
 import 'package:routine_app/core/theme/app_radius.dart';
 import 'package:routine_app/core/theme/app_spacing.dart';
+import 'package:routine_app/core/utils/date_key.dart';
 import 'package:routine_app/features/habits/domain/habit_model.dart';
 import 'package:routine_app/features/habits/presentation/step_one_form.dart';
 import 'package:routine_app/features/habits/presentation/step_three_form.dart';
@@ -30,6 +31,7 @@ class _AddHabitScreenState extends State<AddHabitScreen> {
   };
   bool _reminderEnabled = true;
   TimeOfDay _reminderTime = const TimeOfDay(hour: 19, minute: 30);
+  DateTime _startDate = dateOnly(DateTime.now());
   @override
   void dispose() {
     _nameController.dispose();
@@ -62,6 +64,18 @@ class _AddHabitScreenState extends State<AddHabitScreen> {
     setState(() {
       _reminderTime = picked;
     });
+  }
+
+  Future<void> _pickStartDate() async {
+    final DateTime today = dateOnly(DateTime.now());
+    final DateTime? picked = await showDatePicker(
+      context: context,
+      initialDate: _startDate.isBefore(today) ? today : _startDate,
+      firstDate: today,
+      lastDate: DateTime(today.year + 1, today.month, today.day),
+    );
+    if (!mounted || picked == null) return;
+    setState(() => _startDate = dateOnly(picked));
   }
 
   @override
@@ -206,6 +220,8 @@ class _AddHabitScreenState extends State<AddHabitScreen> {
                           }),
                           onReminderTimeTap: _pickReminderTime,
                           reminderTime: _reminderTime,
+                          startDate: _startDate,
+                          onStartDateTap: _pickStartDate,
                         ),
                       ],
                     ],
