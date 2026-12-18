@@ -13,6 +13,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await AppStorage.init();
   // TODO: will removed after Adding Habits 
+  /*
   final repo = HabitRepo();
   if (repo.getHabits().isEmpty) {
     final base = DateTime.now().toUtc();
@@ -66,6 +67,7 @@ Future<void> main() async {
       await repo.setCompleted(habitId: id, date: base, completed: true);
     }
   }
+  */
   runApp(const RoutineApp());
 }
 

@@ -7,6 +7,8 @@ import 'package:routine_app/core/theme/app_spacing.dart';
 import 'package:routine_app/features/mood/presentation/mood_check_in_sheet.dart';
 import 'package:routine_app/features/mood/presentation/widgets/mood_row.dart';
 import 'package:routine_app/features/today/presentation/today_view_model.dart';
+import 'package:routine_app/features/today/presentation/widgets/empty_habits.dart';
+import 'package:routine_app/features/today/presentation/widgets/header.dart';
 import 'package:routine_app/features/today/presentation/widgets/progress_card.dart';
 import 'package:routine_app/features/today/presentation/widgets/tile.dart';
 
@@ -32,6 +34,43 @@ class TodayScreen extends StatelessWidget {
     final locale = Localizations.localeOf(context).toLanguageTag();
     final dateLabel = DateFormat('EEEE, d MMMM', locale).format(vm.today);
 
+    if (vm.todayHabits.isEmpty) {
+      return Scaffold(
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.space20,
+              AppSpacing.space16,
+              AppSpacing.space20,
+              AppSpacing.space24,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Header(
+                  dateLabel: dateLabel,
+                  text: text,
+                  scheme: scheme,
+                  onToggleLocale: onToggleLocale,
+                  onToggleTheme: onToggleTheme,
+                ),
+                Text(l10n.goodMorning, style: text.headlineMedium),
+                const SizedBox(height: AppSpacing.space4),
+                Text(
+                  l10n.todaySubtitle,
+                  style: text.bodyMedium?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.space20),
+                Expanded(child: EmptyHabits(onAddHabit: () {})),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
     return Scaffold(
       body: SafeArea(
         child: ListView(
@@ -39,33 +78,15 @@ class TodayScreen extends StatelessWidget {
             AppSpacing.space20,
             AppSpacing.space16,
             AppSpacing.space20,
-            AppSpacing.space32,
+            AppSpacing.space80,
           ),
           children: <Widget>[
-            Row(
-              children: <Widget>[
-                Text(
-                  dateLabel,
-                  style: text.labelMedium?.copyWith(
-                    color: scheme.primary,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const Spacer(),
-                // TODO — remove when Settings screen exists.
-                IconButton(
-                  onPressed: onToggleLocale,
-                  tooltip: 'Language',
-                  visualDensity: VisualDensity.compact,
-                  icon: const Icon(Icons.translate),
-                ),
-                IconButton(
-                  onPressed: onToggleTheme,
-                  tooltip: 'Toggle theme',
-                  visualDensity: VisualDensity.compact,
-                  icon: const Icon(Icons.brightness_6_outlined),
-                ),
-              ],
+            Header(
+              dateLabel: dateLabel,
+              text: text,
+              scheme: scheme,
+              onToggleLocale: onToggleLocale,
+              onToggleTheme: onToggleTheme,
             ),
             Text(l10n.goodMorning, style: text.headlineMedium),
             const SizedBox(height: AppSpacing.space4),
@@ -103,6 +124,16 @@ class TodayScreen extends StatelessWidget {
           ],
         ),
       ),
+
+      floatingActionButton: vm.todayHabits.isEmpty
+          ? null
+          : FloatingActionButton.extended(
+              onPressed: () {
+                // TODO: open Add habit screen.
+              },
+              icon: const Icon(Icons.add),
+              label: Text(l10n.addHabit),
+            ),
     );
   }
 }
