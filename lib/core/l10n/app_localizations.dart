@@ -235,6 +235,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'One small habit is a good place to start.'**
   String get noHabitsSubtitle;
+
+  /// No description provided for @moodSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A moment to notice how today feels.'**
+  String get moodSubtitle;
+
+  /// No description provided for @moodGreat.
+  ///
+  /// In en, this message translates to:
+  /// **'Great'**
+  String get moodGreat;
+
+  /// No description provided for @moodGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get moodGood;
+
+  /// No description provided for @moodOkay.
+  ///
+  /// In en, this message translates to:
+  /// **'Okay'**
+  String get moodOkay;
+
+  /// No description provided for @moodLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get moodLow;
+
+  /// No description provided for @moodBad.
+  ///
+  /// In en, this message translates to:
+  /// **'Bad'**
+  String get moodBad;
+
+  /// No description provided for @moodNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note · optional'**
+  String get moodNoteLabel;
+
+  /// No description provided for @moodNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s on your mind?'**
+  String get moodNoteHint;
+
+  /// No description provided for @saveCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Save check-in'**
+  String get saveCheckIn;
 }
 
 class _AppLocalizationsDelegate

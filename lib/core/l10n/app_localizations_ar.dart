@@ -116,4 +116,31 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noHabitsSubtitle => 'عادة صغيرة واحدة بداية كويسة.';
+
+  @override
+  String get moodSubtitle => 'لحظة صغيرة تاخد بالك فيها من إحساسك النهارده.';
+
+  @override
+  String get moodGreat => 'روعة';
+
+  @override
+  String get moodGood => 'كويس';
+
+  @override
+  String get moodOkay => 'عادي';
+
+  @override
+  String get moodLow => 'مضايق';
+
+  @override
+  String get moodBad => 'زعلان';
+
+  @override
+  String get moodNoteLabel => 'ملاحظة · اختياري';
+
+  @override
+  String get moodNoteHint => 'في إيه على بالك؟';
+
+  @override
+  String get saveCheckIn => 'سجّل حالتك';
 }

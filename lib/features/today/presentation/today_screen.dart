@@ -4,6 +4,8 @@ import 'package:provider/provider.dart';
 import 'package:routine_app/core/l10n/app_localizations.dart';
 import 'package:routine_app/core/theme/app_palette.dart';
 import 'package:routine_app/core/theme/app_spacing.dart';
+import 'package:routine_app/features/mood/presentation/mood_check_in_sheet.dart';
+import 'package:routine_app/features/mood/presentation/widgets/mood_row.dart';
 import 'package:routine_app/features/today/presentation/today_view_model.dart';
 import 'package:routine_app/features/today/presentation/widgets/progress_card.dart';
 import 'package:routine_app/features/today/presentation/widgets/tile.dart';
@@ -88,7 +90,16 @@ class TodayScreen extends StatelessWidget {
                   onTap: () => vm.toggleHabit(habit.id),
                 ),
               ),
-            
+            const SizedBox(height: AppSpacing.space32),
+            MoodRow(
+              label: l10n.howAreYouFeeling,
+              onTap: () => showModalBottomSheet<void>(
+                context: context,
+                isScrollControlled: true,
+                showDragHandle: true,
+                builder: (_) => const MoodCheckInSheet(),
+              ),
+            ),
           ],
         ),
       ),

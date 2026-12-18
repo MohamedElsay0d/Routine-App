@@ -107,4 +107,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noHabitsSubtitle => 'One small habit is a good place to start.';
+
+  @override
+  String get moodSubtitle => 'A moment to notice how today feels.';
+
+  @override
+  String get moodGreat => 'Great';
+
+  @override
+  String get moodGood => 'Good';
+
+  @override
+  String get moodOkay => 'Okay';
+
+  @override
+  String get moodLow => 'Low';
+
+  @override
+  String get moodBad => 'Bad';
+
+  @override
+  String get moodNoteLabel => 'Note · optional';
+
+  @override
+  String get moodNoteHint => 'What\'s on your mind?';
+
+  @override
+  String get saveCheckIn => 'Save check-in';
 }

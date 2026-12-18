@@ -22,5 +22,14 @@
     "progressOf": "{completed} من {total}",
     "yourHabits": "عاداتك",
     "noHabitsYet": "لسه مفيش عادات",
-    "noHabitsSubtitle": "عادة صغيرة واحدة بداية كويسة."
+    "noHabitsSubtitle": "عادة صغيرة واحدة بداية كويسة.",
+    "moodSubtitle": "لحظة صغيرة تاخد بالك فيها من إحساسك النهارده.",
+    "moodGreat": "روعة",
+    "moodGood": "كويس",
+    "moodOkay": "عادي",
+    "moodLow": "مضايق",
+    "moodBad": "زعلان",
+    "moodNoteLabel": "ملاحظة · اختياري",
+    "moodNoteHint": "في إيه على بالك؟",
+    "saveCheckIn": "سجّل حالتك"
   }

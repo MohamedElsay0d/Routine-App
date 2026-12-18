@@ -60,5 +60,14 @@
     },
     "yourHabits": "Your habits",
     "noHabitsYet": "No habits yet",
-    "noHabitsSubtitle": "One small habit is a good place to start."
+    "noHabitsSubtitle": "One small habit is a good place to start.",
+    "moodSubtitle": "A moment to notice how today feels.",
+    "moodGreat": "Great",
+    "moodGood": "Good",
+    "moodOkay": "Okay",
+    "moodLow": "Low",
+    "moodBad": "Bad",
+    "moodNoteLabel": "Note · optional",
+    "moodNoteHint": "What's on your mind?",
+    "saveCheckIn": "Save check-in"
   }
