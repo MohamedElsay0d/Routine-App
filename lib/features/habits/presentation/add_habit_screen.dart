@@ -47,7 +47,7 @@ class _AddHabitView extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           leading: IconButton(
-            onPressed: controller.back,
+            onPressed: () => _onBack(context),
             icon: const Icon(Icons.arrow_back),
           ),
           title: Text(l10n.addHabit),
