@@ -2,140 +2,52 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:routine_app/core/l10n/app_localizations.dart';
-import 'package:routine_app/core/theme/app_radius.dart';
 import 'package:routine_app/core/theme/app_spacing.dart';
 import 'package:routine_app/core/utils/date_key.dart';
-import 'package:routine_app/features/habits/domain/habit_model.dart';
 import 'package:routine_app/features/habits/presentation/step_one_form.dart';
 import 'package:routine_app/features/habits/presentation/step_three_form.dart';
 import 'package:routine_app/features/habits/presentation/step_two_form.dart';
+import 'package:routine_app/features/habits/presentation/widgets/bottom_action.dart';
+import 'package:routine_app/features/habits/presentation/widgets/step_header_progress.dart';
 import 'package:routine_app/features/today/presentation/today_view_model.dart';
+import 'package:routine_app/features/habits/presentation/addHabit_view_model.dart';
 
-class AddHabitScreen extends StatefulWidget {
+class AddHabitScreen extends StatelessWidget {
   const AddHabitScreen({super.key});
-
   @override
-  State<AddHabitScreen> createState() => _AddHabitScreenState();
+  Widget build(BuildContext context) {
+    return ChangeNotifierProvider(
+      create: (_) => AddhabitViewModel(),
+      child: const _AddHabitView(),
+    );
+  }
 }
 
-class _AddHabitScreenState extends State<AddHabitScreen> {
-  static const int _totalSteps = 3;
-
-  int _step = 0;
-  final TextEditingController _nameController = TextEditingController();
-  HabitIcon _icon = HabitIcon.leaf;
-  int _accentIndex = 0;
-  HabitFrequency _frequency = HabitFrequency.daily;
-  final Set<int> _weekDays = <int>{
-    DateTime.monday,
-    DateTime.wednesday,
-    DateTime.friday,
-  };
-  bool _reminderEnabled = true;
-  TimeOfDay _reminderTime = const TimeOfDay(hour: 19, minute: 30);
-  DateTime _startDate = dateOnly(DateTime.now());
-  @override
-  void dispose() {
-    _nameController.dispose();
-    super.dispose();
-  }
-
-  void _handleBack() {
-    if (_step > 0) {
-      setState(() => _step -= 1);
-    } else {
-      context.pop();
-    }
-  }
-
-  void _nextStep() {
-    setState(() => _step += 1);
-  }
-
-  Future<void> _saveHabit() async {
-    final l10n = AppLocalizations.of(context);
-    final String title = _nameController.text.trim();
-    if (title.isEmpty) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(l10n.habitNameRequired)));
-      return;
-    }
-    if (_frequency == HabitFrequency.specificDays && _weekDays.isEmpty) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(l10n.chooseAtLeastOneDay)));
-      return;
-    }
-    final Set<int> weekDays = _frequency == HabitFrequency.daily
-        ? <int>{1, 2, 3, 4, 5, 6, 7}
-        : Set<int>.of(_weekDays);
-    final HabitModel habit = HabitModel(
-      id: DateTime.now().microsecondsSinceEpoch.toString(),
-      title: title,
-      icon: _icon,
-      accentIndex: _accentIndex,
-      weekDays: weekDays,
-      createdAt: _startDate,
-      remainderMinutes: _reminderEnabled
-          ? _reminderTime.hour * 60 + _reminderTime.minute
-          : null,
-    );
-    await context.read<TodayViewModel>().addHabit(habit);
-    if (!mounted) return;
-    context.pop();
-  }
-
-  Future<void> _pickReminderTime() async {
-    final TimeOfDay? picked = await showTimePicker(
-      context: context,
-      initialTime: _reminderTime,
-    );
-    if (!mounted || picked == null) return;
-    setState(() {
-      _reminderTime = picked;
-    });
-  }
-
-  Future<void> _pickStartDate() async {
-    final DateTime today = dateOnly(DateTime.now());
-    final DateTime? picked = await showDatePicker(
-      context: context,
-      initialDate: _startDate.isBefore(today) ? today : _startDate,
-      firstDate: today,
-      lastDate: DateTime(today.year + 1, today.month, today.day),
-    );
-    if (!mounted || picked == null) return;
-    setState(() => _startDate = dateOnly(picked));
-  }
+class _AddHabitView extends StatelessWidget {
+  const _AddHabitView();
 
   @override
   Widget build(BuildContext context) {
+    final controller = context.watch<AddhabitViewModel>();
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
     final text = theme.textTheme;
     final l10n = AppLocalizations.of(context);
-
-    final titles = <String>[
-      l10n.makeItYours,
-      l10n.findYourRhythm,
-      l10n.makeTimeForIt,
+    final steps = <(String, String)>[
+      (l10n.makeItYours, l10n.makeItYoursSubtitle),
+      (l10n.findYourRhythm, l10n.findYourRhythmSubtitle),
+      (l10n.makeTimeForIt, l10n.makeTimeForItSubtitle),
     ];
-    final subtitles = <String>[
-      l10n.makeItYoursSubtitle,
-      l10n.findYourRhythmSubtitle,
-      l10n.makeTimeForItSubtitle,
-    ];
+    final (title, subtitle) = steps[controller.step];
 
     return PopScope(
-      canPop: _step == 0,
+      canPop: controller.step == 0,
       onPopInvokedWithResult: (bool didPop, Object? result) {
-        if (!didPop && _step > 0) {
-          setState(() => _step -= 1);
-        }
+        if (!didPop) controller.back();
       },
       child: Scaffold(
         appBar: AppBar(
           leading: IconButton(
-            onPressed: _handleBack,
+            onPressed: () => _onBack(context),
             icon: const Icon(Icons.arrow_back),
           ),
           title: Text(l10n.addHabit),
@@ -145,136 +57,38 @@ class _AddHabitScreenState extends State<AddHabitScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.space20,
-                  AppSpacing.space8,
-                  AppSpacing.space20,
-                  0,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      spacing: AppSpacing.space8,
-                      children: [
-                        for (var i = 0; i < _totalSteps; i++)
-                          Expanded(
-                            child: AnimatedContainer(
-                              duration: const Duration(milliseconds: 200),
-                              height: 4,
-                              decoration: BoxDecoration(
-                                color: i <= _step
-                                    ? scheme.primary
-                                    : scheme.outlineVariant,
-                                borderRadius: BorderRadius.circular(
-                                  AppRadius.full,
-                                ),
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: AppSpacing.space8),
-                    Text(
-                      l10n.stepOfTotal(_step + 1, _totalSteps),
-                      style: text.labelSmall?.copyWith(
-                        color: scheme.primary,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                ),
+              StepProgressHeader(
+                step: controller.step,
+                total: AddhabitViewModel.totalSteps,
               ),
               Expanded(
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.space20,
-                    AppSpacing.space24,
-                    AppSpacing.space20,
-                    AppSpacing.space24,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.space20,
+                    vertical: AppSpacing.space24,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(titles[_step], style: text.headlineMedium),
+                      Text(title, style: text.headlineMedium),
                       const SizedBox(height: AppSpacing.space8),
                       Text(
-                        subtitles[_step],
+                        subtitle,
                         style: text.bodyMedium?.copyWith(
-                          color: scheme.onSurfaceVariant,
+                          color: theme.colorScheme.onSurfaceVariant,
                         ),
                       ),
-                      // Screen One
-                      if (_step == 0) ...[
-                        const SizedBox(height: AppSpacing.space24),
-                        StepOneForm(
-                          nameController: _nameController,
-                          selectedIcon: _icon,
-                          selectedAccentIndex: _accentIndex,
-                          onIconSelected: (HabitIcon icon) => setState(() {
-                            _icon = icon;
-                          }),
-                          onAccentSelected: (int index) => setState(() {
-                            _accentIndex = index;
-                          }),
-                        ),
-                      ],
-                      // Screen Two
-                      if (_step == 1) ...[
-                        const SizedBox(height: AppSpacing.space24),
-                        StepTwoForm(
-                          frequency: _frequency,
-                          onFrequencyChanged: (HabitFrequency value) =>
-                              setState(() {
-                                _frequency = value;
-                              }),
-                          weekDays: _weekDays,
-                          onWeekDayToggled: (int day) => setState(() {
-                            if (_weekDays.contains(day)) {
-                              _weekDays.remove(day);
-                            } else {
-                              _weekDays.add(day);
-                            }
-                          }),
-                        ),
-                      ],
-                      // Screen Three
-                      if (_step == 2) ...[
-                        const SizedBox(height: AppSpacing.space24),
-                        StepThreeForm(
-                          reminderEnabled: _reminderEnabled,
-                          onReminderChanged: (bool value) => setState(() {
-                            _reminderEnabled = value;
-                          }),
-                          onReminderTimeTap: _pickReminderTime,
-                          reminderTime: _reminderTime,
-                          startDate: _startDate,
-                          onStartDateTap: _pickStartDate,
-                        ),
-                      ],
+                      const SizedBox(height: AppSpacing.space24),
+                      _stepBody(context, controller),
                     ],
                   ),
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.space20,
-                  AppSpacing.space12,
-                  AppSpacing.space20,
-                  AppSpacing.space20,
-                ),
-                child: SizedBox(
-                  width: double.infinity,
-                  child: FilledButton(
-                    onPressed: _step < _totalSteps - 1 ? _nextStep : _saveHabit,
-                    child: Text(
-                      _step < _totalSteps - 1
-                          ? l10n.continueAction
-                          : l10n.saveHabit,
-                    ),
-                  ),
-                ),
+              BottomAction(
+                label: controller.isLastStep
+                    ? l10n.saveHabit
+                    : l10n.continueAction,
+                onPressed: () => _onPrimaryPressed(context),
               ),
             ],
           ),
@@ -282,4 +96,82 @@ class _AddHabitScreenState extends State<AddHabitScreen> {
       ),
     );
   }
+}
+
+Widget _stepBody(BuildContext context, AddhabitViewModel c) {
+  return switch (c.step) {
+    0 => StepOneForm(
+      nameController: c.nameController,
+      selectedIcon: c.icon,
+      selectedAccentIndex: c.accentIndex,
+      onIconSelected: c.setIcon,
+      onAccentSelected: c.setAccent,
+    ),
+    1 => StepTwoForm(
+      frequency: c.frequency,
+      onFrequencyChanged: c.setFrequency,
+      weekDays: c.weekDays,
+      onWeekDayToggled: c.toggleDay,
+    ),
+    _ => StepThreeForm(
+      reminderEnabled: c.reminderEnabled,
+      onReminderChanged: c.setReminderEnabled,
+      reminderTime: c.reminderTime,
+      onReminderTimeTap: () => _pickReminderTime(context, c),
+      startDate: c.startDate,
+      onStartDateTap: () => _pickStartDate(context, c),
+    ),
+  };
+}
+
+void _onBack(BuildContext context) {
+  final c = context.read<AddhabitViewModel>();
+  if (!c.back()) context.pop();
+}
+
+Future<void> _onPrimaryPressed(BuildContext context) async {
+  final c = context.read<AddhabitViewModel>();
+  final l10n = AppLocalizations.of(context);
+
+  final error = c.validateStep();
+  if (error != null) {
+    final message = switch (error) {
+      AddHabitError.nameRequired => l10n.habitNameRequired,
+      AddHabitError.noDaySelected => l10n.chooseAtLeastOneDay,
+    };
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
+    return;
+  }
+
+  if (!c.isLastStep) {
+    c.next();
+    return;
+  }
+
+  await context.read<TodayViewModel>().addHabit(c.build());
+  if (!context.mounted) return;
+  context.pop();
+}
+
+Future<void> _pickReminderTime(
+  BuildContext context,
+  AddhabitViewModel c,
+) async {
+  final TimeOfDay? picked = await showTimePicker(
+    context: context,
+    initialTime: c.reminderTime,
+  );
+  if (picked != null) c.setReminderTime(picked);
+}
+
+Future<void> _pickStartDate(BuildContext context, AddhabitViewModel c) async {
+  final DateTime today = dateOnly(DateTime.now());
+  final DateTime? picked = await showDatePicker(
+    context: context,
+    initialDate: c.startDate.isBefore(today) ? today : c.startDate,
+    firstDate: today,
+    lastDate: DateTime(today.year + 3, today.month, today.day),
+  );
+  if (picked != null) c.setStartDate(picked);
 }
