@@ -169,6 +169,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings'**
   String get navSettings;
+
+  /// No description provided for @goodMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get goodMorning;
+
+  /// No description provided for @todaySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A little progress is still progress.'**
+  String get todaySubtitle;
+
+  /// No description provided for @dailyProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'DAILY PROGRESS'**
+  String get dailyProgress;
+
+  /// No description provided for @progressStart.
+  ///
+  /// In en, this message translates to:
+  /// **'A fresh start'**
+  String get progressStart;
+
+  /// No description provided for @progressSteady.
+  ///
+  /// In en, this message translates to:
+  /// **'Steady progress'**
+  String get progressSteady;
+
+  /// No description provided for @progressDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All done today'**
+  String get progressDone;
+
+  /// No description provided for @habitsCheckedOff.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No habits checked off yet} =1{1 habit checked off} other{{count} habits checked off}}'**
+  String habitsCheckedOff(int count);
+
+  /// No description provided for @progressOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{completed} of {total}'**
+  String progressOf(int completed, int total);
+
+  /// No description provided for @yourHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Your habits'**
+  String get yourHabits;
+
+  /// No description provided for @noHabitsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No habits yet'**
+  String get noHabitsYet;
+
+  /// No description provided for @noHabitsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'One small habit is a good place to start.'**
+  String get noHabitsSubtitle;
+
+  /// No description provided for @moodSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A moment to notice how today feels.'**
+  String get moodSubtitle;
+
+  /// No description provided for @moodGreat.
+  ///
+  /// In en, this message translates to:
+  /// **'Great'**
+  String get moodGreat;
+
+  /// No description provided for @moodGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get moodGood;
+
+  /// No description provided for @moodOkay.
+  ///
+  /// In en, this message translates to:
+  /// **'Okay'**
+  String get moodOkay;
+
+  /// No description provided for @moodLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get moodLow;
+
+  /// No description provided for @moodBad.
+  ///
+  /// In en, this message translates to:
+  /// **'Bad'**
+  String get moodBad;
+
+  /// No description provided for @moodNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note · optional'**
+  String get moodNoteLabel;
+
+  /// No description provided for @moodNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s on your mind?'**
+  String get moodNoteHint;
+
+  /// No description provided for @saveCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Save check-in'**
+  String get saveCheckIn;
 }
 
 class _AppLocalizationsDelegate
