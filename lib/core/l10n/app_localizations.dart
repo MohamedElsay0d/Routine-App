@@ -499,6 +499,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'YOUR ROUTINE'**
   String get yourRoutine;
+
+  /// No description provided for @oneDayAtATime.
+  ///
+  /// In en, this message translates to:
+  /// **'One day at a time.'**
+  String get oneDayAtATime;
 }
 
 class _AppLocalizationsDelegate

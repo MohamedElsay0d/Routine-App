@@ -4,6 +4,8 @@ import 'package:provider/provider.dart';
 import 'package:routine_app/core/l10n/app_localizations.dart';
 import 'package:routine_app/core/theme/app_spacing.dart';
 import 'package:routine_app/features/habits/domain/habit_model.dart';
+import 'package:routine_app/features/habits/domain/habit_streak.dart';
+import 'package:routine_app/features/habits/presentation/widgets/streak_card.dart';
 import 'package:routine_app/features/today/presentation/today_view_model.dart';
 
 class HabitDetailsScreen extends StatelessWidget {
@@ -16,6 +18,13 @@ class HabitDetailsScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final vm = context.watch<TodayViewModel>();
     final habit = vm.habitById(habitId);
+    final streak = habit == null
+        ? 0
+        : currentStreak(
+            habit: habit,
+            completedDateKeys: vm.completedDateKeysFor(habitId),
+            today: vm.today,
+          );
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -26,15 +35,16 @@ class HabitDetailsScreen extends StatelessWidget {
       ),
       body: habit == null
           ? const SizedBox.shrink()
-          : _DetailsContent(habit: habit),
+          : _DetailsContent(habit: habit, streak: streak),
     );
   }
 }
 
 class _DetailsContent extends StatelessWidget {
-  const _DetailsContent({super.key, required this.habit});
+  const _DetailsContent({super.key, required this.habit, required this.streak});
 
   final HabitModel habit;
+  final streak;
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -61,6 +71,8 @@ class _DetailsContent extends StatelessWidget {
           _scheduleLabel(context, habit),
           style: text.bodyLarge?.copyWith(color: scheme.onSurfaceVariant),
         ),
+        const SizedBox(height: AppSpacing.space8),
+        StreakCard(streak: streak),
       ],
     );
   }

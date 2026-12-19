@@ -58,4 +58,8 @@ class TodayViewModel extends ChangeNotifier {
     }
     return null;
   }
+
+    Set<String> completedDateKeysFor(String habitId) {
+    return _repo.completedDatesFor(habitId).map(dateKey).toSet();
+  }
 }

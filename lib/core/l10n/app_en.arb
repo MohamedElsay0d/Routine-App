@@ -121,5 +121,6 @@
   "habitNameRequired": "Please enter a habit name",
   "chooseAtLeastOneDay": "Choose at least one day",
   "habitDetails": "Habit details",
-  "yourRoutine": "YOUR ROUTINE"
+  "yourRoutine": "YOUR ROUTINE",
+  "oneDayAtATime": "One day at a time."
 }

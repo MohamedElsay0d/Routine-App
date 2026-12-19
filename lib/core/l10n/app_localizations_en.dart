@@ -253,4 +253,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get yourRoutine => 'YOUR ROUTINE';
+
+  @override
+  String get oneDayAtATime => 'One day at a time.';
 }

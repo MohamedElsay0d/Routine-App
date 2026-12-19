@@ -66,5 +66,6 @@
   "habitNameRequired": "اكتب اسم العادة الأول",
   "chooseAtLeastOneDay": "اختار يوم واحد على الأقل",
   "habitDetails": "تفاصيل العادة",
-  "yourRoutine": "روتينك"
+  "yourRoutine": "روتينك",
+  "oneDayAtATime": "يوم بيوم."
 }

@@ -263,4 +263,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get yourRoutine => 'روتينك';
+
+  @override
+  String get oneDayAtATime => 'يوم بيوم.';
 }
