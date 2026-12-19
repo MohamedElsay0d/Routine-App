@@ -75,6 +75,9 @@
   "weekdayInitialFri": "ج",
   "weekdayInitialSat": "س",
   "weekdayInitialSun": "ح",
-  "percentCompleted": "{percent}% مكتمل"
-
+  "percentCompleted": "{percent}% مكتمل",
+  "notes" : "ملاحظات",
+  "addNote": "ضيف ملاحظة",
+  "noteHint": "مثلاً: سيب الجزمة عند الباب من بالليل.",
+  "saveNote": "احفظ الملاحظة"
 }

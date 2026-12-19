@@ -282,4 +282,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String percentCompleted(int percent) {
     return '$percent% completed';
   }
+
+  @override
+  String get notes => 'Notes';
+
+  @override
+  String get addNote => 'Add a note';
+
+  @override
+  String get noteHint => 'e.g. Leave my shoes by the door the night before.';
+
+  @override
+  String get saveNote => 'Save note';
 }

@@ -62,4 +62,11 @@ class TodayViewModel extends ChangeNotifier {
     Set<String> completedDateKeysFor(String habitId) {
     return _repo.completedDatesFor(habitId).map(dateKey).toSet();
   }
+
+    Future<void> updateHabit(HabitModel habit) async {
+    await _repo.updateHabit(habit);
+    _habits = _repo.getHabits();
+    notifyListeners();
+  }
+  
 }

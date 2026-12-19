@@ -88,7 +88,7 @@ class HabitRepo {
 
     dates.sort();
     return dates;
-  } 
+  }
 
   Map<DateTime, int> completionCountsByDate() {
     final counts = <DateTime, int>{};
@@ -109,5 +109,9 @@ class HabitRepo {
       total += _completedIds(raw).length;
     }
     return total;
+  }
+
+  Future<void> updateHabit(HabitModel habit) async {
+    await _habitsBox.put(habit.id, jsonEncode(habit.toJson()));
   }
 }

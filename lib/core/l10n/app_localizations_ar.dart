@@ -292,4 +292,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String percentCompleted(int percent) {
     return '$percent% مكتمل';
   }
+
+  @override
+  String get notes => 'ملاحظات';
+
+  @override
+  String get addNote => 'ضيف ملاحظة';
+
+  @override
+  String get noteHint => 'مثلاً: سيب الجزمة عند الباب من بالليل.';
+
+  @override
+  String get saveNote => 'احفظ الملاحظة';
 }

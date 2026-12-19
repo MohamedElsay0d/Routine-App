@@ -5,6 +5,7 @@ import 'package:routine_app/core/l10n/app_localizations.dart';
 import 'package:routine_app/core/theme/app_spacing.dart';
 import 'package:routine_app/features/habits/domain/habit_model.dart';
 import 'package:routine_app/features/habits/domain/habit_streak.dart';
+import 'package:routine_app/features/habits/presentation/widgets/habit_notes_section.dart';
 import 'package:routine_app/features/habits/presentation/widgets/month_calendar_card.dart';
 import 'package:routine_app/features/habits/presentation/widgets/streak_card.dart';
 import 'package:routine_app/features/habits/presentation/widgets/week_strip.dart';
@@ -43,6 +44,7 @@ class HabitDetailsScreen extends StatelessWidget {
               streak: streak,
               today: vm.today,
               completedDateKeys: completedDateKeys,
+              onSaveNote: (note) => vm.updateHabit(habit.copyWith(notes: note)),
             ),
     );
   }
@@ -55,12 +57,14 @@ class _DetailsContent extends StatelessWidget {
     required this.streak,
     required this.today,
     required this.completedDateKeys,
+    required this.onSaveNote,
   });
 
   final HabitModel habit;
   final streak;
   final DateTime today;
   final Set<String> completedDateKeys;
+  final Future<void> Function(String? note) onSaveNote;
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -96,6 +100,18 @@ class _DetailsContent extends StatelessWidget {
           habit: habit,
           today: today,
           completedDateKeys: completedDateKeys,
+        ),
+        const SizedBox(height: AppSpacing.space16),
+         HabitNotesSection(
+          notes: habit.notes,
+          onTap: () async {
+            final note = await showHabitNoteDialog(
+              context,
+              initialNote: habit.notes,
+            );
+            if (note == null) return;
+            await onSaveNote(note.isEmpty ? null : note);
+          },
         ),
       ],
     );
