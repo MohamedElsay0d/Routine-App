@@ -487,6 +487,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose at least one day'**
   String get chooseAtLeastOneDay;
+
+  /// No description provided for @habitDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit details'**
+  String get habitDetails;
 }
 
 class _AppLocalizationsDelegate

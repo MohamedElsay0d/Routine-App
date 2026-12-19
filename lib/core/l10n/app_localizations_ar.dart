@@ -257,4 +257,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get chooseAtLeastOneDay => 'اختار يوم واحد على الأقل';
+
+  @override
+  String get habitDetails => 'تفاصيل العادة';
 }

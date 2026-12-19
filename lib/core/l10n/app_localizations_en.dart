@@ -247,4 +247,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chooseAtLeastOneDay => 'Choose at least one day';
+
+  @override
+  String get habitDetails => 'Habit details';
 }

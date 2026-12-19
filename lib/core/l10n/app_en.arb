@@ -1,123 +1,124 @@
 {
-    "@@locale": "en",
-    "appTitle": "Routine",
-    "appTagline": "Small steps, every day.",
-    "todayGreeting": "Good morning, {name}",
-    "@todayGreeting": {
-      "placeholders": {
-        "name": {
-          "type": "String"
-        }
+  "@@locale": "en",
+  "appTitle": "Routine",
+  "appTagline": "Small steps, every day.",
+  "todayGreeting": "Good morning, {name}",
+  "@todayGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
       }
-    },
-    "habitsLeft": "{count, plural, =0{All habits done for today} =1{One habit left today} other{{count} habits left today}}",
-    "@habitsLeft": {
-      "placeholders": {
-        "count": {
-          "type": "int"
-        }
+    }
+  },
+  "habitsLeft": "{count, plural, =0{All habits done for today} =1{One habit left today} other{{count} habits left today}}",
+  "@habitsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
       }
-    },
-    "streakDays": "{count, plural, =1{1 day streak} other{{count} day streak}}",
-    "@streakDays": {
-      "placeholders": {
-        "count": {
-          "type": "int"
-        }
+    }
+  },
+  "streakDays": "{count, plural, =1{1 day streak} other{{count} day streak}}",
+  "@streakDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
       }
-    },
-    "howAreYouFeeling": "How are you feeling?",
-    "addHabit": "Add habit",
-    "cancel": "Cancel",
-    "navToday": "Today",
-    "navJournal": "Journal",
-    "navStats": "Stats",
-    "navSettings": "Settings",
-    "goodMorning": "Good morning",
-    "todaySubtitle": "A little progress is still progress.",
-    "dailyProgress": "DAILY PROGRESS",
-    "progressStart": "A fresh start",
-    "progressSteady": "Steady progress",
-    "progressDone": "All done today",
-    "habitsCheckedOff": "{count, plural, =0{No habits checked off yet} =1{1 habit checked off} other{{count} habits checked off}}",
-    "@habitsCheckedOff": {
-      "placeholders": {
-        "count": {
-          "type": "int"
-        }
+    }
+  },
+  "howAreYouFeeling": "How are you feeling?",
+  "addHabit": "Add habit",
+  "cancel": "Cancel",
+  "navToday": "Today",
+  "navJournal": "Journal",
+  "navStats": "Stats",
+  "navSettings": "Settings",
+  "goodMorning": "Good morning",
+  "todaySubtitle": "A little progress is still progress.",
+  "dailyProgress": "DAILY PROGRESS",
+  "progressStart": "A fresh start",
+  "progressSteady": "Steady progress",
+  "progressDone": "All done today",
+  "habitsCheckedOff": "{count, plural, =0{No habits checked off yet} =1{1 habit checked off} other{{count} habits checked off}}",
+  "@habitsCheckedOff": {
+    "placeholders": {
+      "count": {
+        "type": "int"
       }
-    },
-    "progressOf": "{completed} of {total}",
-    "@progressOf": {
-      "placeholders": {
-        "completed": {
-          "type": "int"
-        },
-        "total": {
-          "type": "int"
-        }
+    }
+  },
+  "progressOf": "{completed} of {total}",
+  "@progressOf": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
       }
-    },
-    "yourHabits": "Your habits",
-    "noHabitsYet": "No habits yet",
-    "noHabitsSubtitle": "One small habit is a good place to start.",
-    "moodSubtitle": "A moment to notice how today feels.",
-    "moodGreat": "Great",
-    "moodGood": "Good",
-    "moodOkay": "Okay",
-    "moodLow": "Low",
-    "moodBad": "Bad",
-    "moodNoteLabel": "Note · optional",
-    "moodNoteHint": "What's on your mind?",
-    "saveCheckIn": "Save check-in",
-    "stepOfTotal": "Step {step} of {total}",
-    "@stepOfTotal": {
-      "placeholders": {
-        "step": {
-          "type": "int"
-        },
-        "total": {
-          "type": "int"
-        }
+    }
+  },
+  "yourHabits": "Your habits",
+  "noHabitsYet": "No habits yet",
+  "noHabitsSubtitle": "One small habit is a good place to start.",
+  "moodSubtitle": "A moment to notice how today feels.",
+  "moodGreat": "Great",
+  "moodGood": "Good",
+  "moodOkay": "Okay",
+  "moodLow": "Low",
+  "moodBad": "Bad",
+  "moodNoteLabel": "Note · optional",
+  "moodNoteHint": "What's on your mind?",
+  "saveCheckIn": "Save check-in",
+  "stepOfTotal": "Step {step} of {total}",
+  "@stepOfTotal": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
       }
-    },
-    "makeItYours": "Make it yours",
-    "makeItYoursSubtitle": "Pick a name, an icon, and a color for your habit.",
-    "habitNameLabel": "Habit name",
-    "habitNameHint": "e.g. Evening stretch",
-    "chooseIcon": "Choose an icon",
-    "chooseColor": "Choose a color",
-    "continueAction": "Continue",
-    "findYourRhythm": "Find your rhythm",
-    "findYourRhythmSubtitle": "Choose how often you want to make time for this habit.",
-    "frequencyDaily": "Daily",
-    "frequencySpecificDays": "Specific days",
-    "frequencyTimesPerWeek": "X times per week",
-    "timesPerWeekLabel": "{count, plural, =1{1 time per week} other{{count} times per week}}",
-    "@timesPerWeekLabel": {
-      "placeholders": {
-        "count": {
-          "type": "int"
-        }
+    }
+  },
+  "makeItYours": "Make it yours",
+  "makeItYoursSubtitle": "Pick a name, an icon, and a color for your habit.",
+  "habitNameLabel": "Habit name",
+  "habitNameHint": "e.g. Evening stretch",
+  "chooseIcon": "Choose an icon",
+  "chooseColor": "Choose a color",
+  "continueAction": "Continue",
+  "findYourRhythm": "Find your rhythm",
+  "findYourRhythmSubtitle": "Choose how often you want to make time for this habit.",
+  "frequencyDaily": "Daily",
+  "frequencySpecificDays": "Specific days",
+  "frequencyTimesPerWeek": "X times per week",
+  "timesPerWeekLabel": "{count, plural, =1{1 time per week} other{{count} times per week}}",
+  "@timesPerWeekLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
       }
-    },
-    "chooseDays": "Choose days",
-    "weekdayMon": "Mon",
-    "weekdayTue": "Tue",
-    "weekdayWed": "Wed",
-    "weekdayThu": "Thu",
-    "weekdayFri": "Fri",
-    "weekdaySat": "Sat",
-    "weekdaySun": "Sun",
-    "makeTimeForIt": "Make time for it",
-    "makeTimeForItSubtitle": "A gentle reminder can help you get started.",
-    "remindMe": "Remind me",
-    "reminderTime": "Reminder time",
-    "startDate": "Start date",
-    "starts": "Starts",
-    "keepItFlexible": "Keep it flexible",
-    "keepItFlexibleBody": "You can change the time or turn off the reminder from habit details.",
-    "saveHabit": "Save habit",
-    "habitNameRequired": "Please enter a habit name",
-    "chooseAtLeastOneDay": "Choose at least one day"
-  }
+    }
+  },
+  "chooseDays": "Choose days",
+  "weekdayMon": "Mon",
+  "weekdayTue": "Tue",
+  "weekdayWed": "Wed",
+  "weekdayThu": "Thu",
+  "weekdayFri": "Fri",
+  "weekdaySat": "Sat",
+  "weekdaySun": "Sun",
+  "makeTimeForIt": "Make time for it",
+  "makeTimeForItSubtitle": "A gentle reminder can help you get started.",
+  "remindMe": "Remind me",
+  "reminderTime": "Reminder time",
+  "startDate": "Start date",
+  "starts": "Starts",
+  "keepItFlexible": "Keep it flexible",
+  "keepItFlexibleBody": "You can change the time or turn off the reminder from habit details.",
+  "saveHabit": "Save habit",
+  "habitNameRequired": "Please enter a habit name",
+  "chooseAtLeastOneDay": "Choose at least one day",
+  "habitDetails": "Habit details"
+}
