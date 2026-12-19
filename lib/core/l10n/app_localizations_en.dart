@@ -250,4 +250,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get habitDetails => 'Habit details';
+
+  @override
+  String get yourRoutine => 'YOUR ROUTINE';
 }

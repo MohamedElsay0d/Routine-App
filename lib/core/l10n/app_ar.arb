@@ -65,5 +65,6 @@
   "saveHabit": "احفظ العادة",
   "habitNameRequired": "اكتب اسم العادة الأول",
   "chooseAtLeastOneDay": "اختار يوم واحد على الأقل",
-  "habitDetails": "تفاصيل العادة"
+  "habitDetails": "تفاصيل العادة",
+  "yourRoutine": "روتينك"
 }

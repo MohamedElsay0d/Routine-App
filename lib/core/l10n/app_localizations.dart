@@ -493,6 +493,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Habit details'**
   String get habitDetails;
+
+  /// No description provided for @yourRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'YOUR ROUTINE'**
+  String get yourRoutine;
 }
 
 class _AppLocalizationsDelegate

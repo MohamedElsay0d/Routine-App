@@ -260,4 +260,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get habitDetails => 'تفاصيل العادة';
+
+  @override
+  String get yourRoutine => 'روتينك';
 }

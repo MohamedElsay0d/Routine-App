@@ -120,5 +120,6 @@
   "saveHabit": "Save habit",
   "habitNameRequired": "Please enter a habit name",
   "chooseAtLeastOneDay": "Choose at least one day",
-  "habitDetails": "Habit details"
+  "habitDetails": "Habit details",
+  "yourRoutine": "YOUR ROUTINE"
 }

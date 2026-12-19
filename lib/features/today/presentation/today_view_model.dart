@@ -51,4 +51,11 @@ class TodayViewModel extends ChangeNotifier {
     _habits = _repo.getHabits();
     notifyListeners();
   }
+
+    HabitModel? habitById(String id) {
+    for (final habit in _habits) {
+      if (habit.id == id) return habit;
+    }
+    return null;
+  }
 }
