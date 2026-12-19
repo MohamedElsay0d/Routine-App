@@ -304,4 +304,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get saveNote => 'احفظ الملاحظة';
+
+  @override
+  String get edit => 'تعديل';
+
+  @override
+  String get delete => 'حذف';
 }

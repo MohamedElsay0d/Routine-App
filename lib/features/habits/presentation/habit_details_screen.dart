@@ -5,6 +5,7 @@ import 'package:routine_app/core/l10n/app_localizations.dart';
 import 'package:routine_app/core/theme/app_spacing.dart';
 import 'package:routine_app/features/habits/domain/habit_model.dart';
 import 'package:routine_app/features/habits/domain/habit_streak.dart';
+import 'package:routine_app/features/habits/presentation/widgets/habit_actions_row.dart';
 import 'package:routine_app/features/habits/presentation/widgets/habit_notes_section.dart';
 import 'package:routine_app/features/habits/presentation/widgets/month_calendar_card.dart';
 import 'package:routine_app/features/habits/presentation/widgets/streak_card.dart';
@@ -102,7 +103,7 @@ class _DetailsContent extends StatelessWidget {
           completedDateKeys: completedDateKeys,
         ),
         const SizedBox(height: AppSpacing.space16),
-         HabitNotesSection(
+        HabitNotesSection(
           notes: habit.notes,
           onTap: () async {
             final note = await showHabitNoteDialog(
@@ -113,6 +114,9 @@ class _DetailsContent extends StatelessWidget {
             await onSaveNote(note.isEmpty ? null : note);
           },
         ),
+        const SizedBox(height: AppSpacing.space24),
+        // TODO: need to action
+        HabitActionsRow(onEdit: () {}, onDelete: () {}),
       ],
     );
   }

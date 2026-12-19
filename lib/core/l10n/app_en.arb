@@ -141,5 +141,7 @@
   "notes" : "Notes",
   "addNote": "Add a note",
   "noteHint": "e.g. Leave my shoes by the door the night before.",
-  "saveNote": "Save note"
+  "saveNote": "Save note",
+  "edit": "Edit",
+  "delete": "Delete"
 }
