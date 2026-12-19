@@ -122,5 +122,12 @@
   "chooseAtLeastOneDay": "Choose at least one day",
   "habitDetails": "Habit details",
   "yourRoutine": "YOUR ROUTINE",
-  "oneDayAtATime": "One day at a time."
+  "oneDayAtATime": "One day at a time.",
+  "weekdayInitialMon": "M",
+  "weekdayInitialTue": "T",
+  "weekdayInitialWed": "W",
+  "weekdayInitialThu": "T",
+  "weekdayInitialFri": "F",
+  "weekdayInitialSat": "S",
+  "weekdayInitialSun": "S"
 }

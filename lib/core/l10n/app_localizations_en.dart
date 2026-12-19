@@ -256,4 +256,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get oneDayAtATime => 'One day at a time.';
+
+  @override
+  String get weekdayInitialMon => 'M';
+
+  @override
+  String get weekdayInitialTue => 'T';
+
+  @override
+  String get weekdayInitialWed => 'W';
+
+  @override
+  String get weekdayInitialThu => 'T';
+
+  @override
+  String get weekdayInitialFri => 'F';
+
+  @override
+  String get weekdayInitialSat => 'S';
+
+  @override
+  String get weekdayInitialSun => 'S';
 }

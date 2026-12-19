@@ -6,6 +6,7 @@ import 'package:routine_app/core/theme/app_spacing.dart';
 import 'package:routine_app/features/habits/domain/habit_model.dart';
 import 'package:routine_app/features/habits/domain/habit_streak.dart';
 import 'package:routine_app/features/habits/presentation/widgets/streak_card.dart';
+import 'package:routine_app/features/habits/presentation/widgets/week_strip.dart';
 import 'package:routine_app/features/today/presentation/today_view_model.dart';
 
 class HabitDetailsScreen extends StatelessWidget {
@@ -18,11 +19,12 @@ class HabitDetailsScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final vm = context.watch<TodayViewModel>();
     final habit = vm.habitById(habitId);
+    final completedDateKeys = vm.completedDateKeysFor(habitId);
     final streak = habit == null
         ? 0
         : currentStreak(
             habit: habit,
-            completedDateKeys: vm.completedDateKeysFor(habitId),
+            completedDateKeys: completedDateKeys,
             today: vm.today,
           );
     return Scaffold(
@@ -35,16 +37,29 @@ class HabitDetailsScreen extends StatelessWidget {
       ),
       body: habit == null
           ? const SizedBox.shrink()
-          : _DetailsContent(habit: habit, streak: streak),
+          : _DetailsContent(
+              habit: habit,
+              streak: streak,
+              today: vm.today,
+              completedDateKeys: completedDateKeys,
+            ),
     );
   }
 }
 
 class _DetailsContent extends StatelessWidget {
-  const _DetailsContent({super.key, required this.habit, required this.streak});
+  const _DetailsContent({
+    super.key,
+    required this.habit,
+    required this.streak,
+    required this.today,
+    required this.completedDateKeys,
+  });
 
   final HabitModel habit;
   final streak;
+  final DateTime today;
+  final Set<String> completedDateKeys;
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -73,6 +88,8 @@ class _DetailsContent extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.space8),
         StreakCard(streak: streak),
+        const SizedBox(height: AppSpacing.space16),
+        WeekStrip(today: today, completedDateKeys: completedDateKeys),
       ],
     );
   }

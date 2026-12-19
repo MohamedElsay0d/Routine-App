@@ -505,6 +505,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'One day at a time.'**
   String get oneDayAtATime;
+
+  /// No description provided for @weekdayInitialMon.
+  ///
+  /// In en, this message translates to:
+  /// **'M'**
+  String get weekdayInitialMon;
+
+  /// No description provided for @weekdayInitialTue.
+  ///
+  /// In en, this message translates to:
+  /// **'T'**
+  String get weekdayInitialTue;
+
+  /// No description provided for @weekdayInitialWed.
+  ///
+  /// In en, this message translates to:
+  /// **'W'**
+  String get weekdayInitialWed;
+
+  /// No description provided for @weekdayInitialThu.
+  ///
+  /// In en, this message translates to:
+  /// **'T'**
+  String get weekdayInitialThu;
+
+  /// No description provided for @weekdayInitialFri.
+  ///
+  /// In en, this message translates to:
+  /// **'F'**
+  String get weekdayInitialFri;
+
+  /// No description provided for @weekdayInitialSat.
+  ///
+  /// In en, this message translates to:
+  /// **'S'**
+  String get weekdayInitialSat;
+
+  /// No description provided for @weekdayInitialSun.
+  ///
+  /// In en, this message translates to:
+  /// **'S'**
+  String get weekdayInitialSun;
 }
 
 class _AppLocalizationsDelegate

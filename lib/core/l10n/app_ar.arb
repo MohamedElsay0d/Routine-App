@@ -67,5 +67,12 @@
   "chooseAtLeastOneDay": "اختار يوم واحد على الأقل",
   "habitDetails": "تفاصيل العادة",
   "yourRoutine": "روتينك",
-  "oneDayAtATime": "يوم بيوم."
+  "oneDayAtATime": "يوم بيوم.",
+  "weekdayInitialMon": "ن",
+  "weekdayInitialTue": "ث",
+  "weekdayInitialWed": "ر",
+  "weekdayInitialThu": "خ",
+  "weekdayInitialFri": "ج",
+  "weekdayInitialSat": "س",
+  "weekdayInitialSun": "ح"
 }

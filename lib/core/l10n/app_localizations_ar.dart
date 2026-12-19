@@ -266,4 +266,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get oneDayAtATime => 'يوم بيوم.';
+
+  @override
+  String get weekdayInitialMon => 'ن';
+
+  @override
+  String get weekdayInitialTue => 'ث';
+
+  @override
+  String get weekdayInitialWed => 'ر';
+
+  @override
+  String get weekdayInitialThu => 'خ';
+
+  @override
+  String get weekdayInitialFri => 'ج';
+
+  @override
+  String get weekdayInitialSat => 'س';
+
+  @override
+  String get weekdayInitialSun => 'ح';
 }
