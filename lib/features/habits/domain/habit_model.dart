@@ -47,15 +47,17 @@ class HabitModel {
     return weekDays.contains(date.weekday);
   }
 
+  static const Object _unset = Object();
+
   HabitModel copyWith({
     String? id,
     String? title,
     HabitIcon? icon,
     int? accentIndex,
     Set<int>? weekDays,
-    int? remainderMinutes,
-    int? timesPerWeek,
-    String? notes,
+    Object? reminderMinutes = _unset,
+    Object? timesPerWeek = _unset,
+    Object? notes = _unset,
     DateTime? createdAt,
   }) {
     return HabitModel(
@@ -64,9 +66,13 @@ class HabitModel {
       icon: icon ?? this.icon,
       accentIndex: accentIndex ?? this.accentIndex,
       weekDays: weekDays ?? this.weekDays,
-      reminderMinutes: remainderMinutes ?? this.reminderMinutes,
-      timesPerWeek: timesPerWeek ?? this.timesPerWeek,
-      notes: notes ?? this.notes,
+      reminderMinutes: identical(reminderMinutes, _unset)
+          ? this.reminderMinutes
+          : reminderMinutes as int?,
+      timesPerWeek: identical(timesPerWeek, _unset)
+          ? this.timesPerWeek
+          : timesPerWeek as int?,
+      notes: identical(notes, _unset) ? this.notes : notes as String?,
       createdAt: createdAt ?? this.createdAt,
     );
   }

@@ -247,4 +247,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chooseAtLeastOneDay => 'Choose at least one day';
+
+  @override
+  String get habitDetails => 'Habit details';
+
+  @override
+  String get yourRoutine => 'YOUR ROUTINE';
+
+  @override
+  String get oneDayAtATime => 'One day at a time.';
+
+  @override
+  String get weekdayInitialMon => 'M';
+
+  @override
+  String get weekdayInitialTue => 'T';
+
+  @override
+  String get weekdayInitialWed => 'W';
+
+  @override
+  String get weekdayInitialThu => 'T';
+
+  @override
+  String get weekdayInitialFri => 'F';
+
+  @override
+  String get weekdayInitialSat => 'S';
+
+  @override
+  String get weekdayInitialSun => 'S';
+
+  @override
+  String percentCompleted(int percent) {
+    return '$percent% completed';
+  }
+
+  @override
+  String get notes => 'Notes';
+
+  @override
+  String get addNote => 'Add a note';
+
+  @override
+  String get noteHint => 'e.g. Leave my shoes by the door the night before.';
+
+  @override
+  String get saveNote => 'Save note';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get delete => 'Delete';
 }

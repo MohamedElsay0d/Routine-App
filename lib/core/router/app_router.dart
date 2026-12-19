@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:routine_app/core/router/app_shell.dart';
 import 'package:routine_app/features/habits/presentation/add_habit_screen.dart';
+import 'package:routine_app/features/habits/presentation/habit_details_screen.dart';
 import 'package:routine_app/features/journal/presentation/journal_screen.dart';
 import 'package:routine_app/features/setting/presentation/settings_screen.dart';
 import 'package:routine_app/features/stats/presentation/stats_screen.dart';
@@ -13,6 +14,7 @@ abstract final class AppRoutes {
   static const String stats = '/stats';
   static const String settings = '/settings';
   static const String addHabit = '$today/add';
+  static String habitDetails(String habitId) => '$today/habit/$habitId';
 }
 
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -51,6 +53,14 @@ abstract final class AppRouter {
                     parentNavigatorKey: _rootNavigatorKey,
                     builder: (BuildContext context, GoRouterState state) =>
                         const AddHabitScreen(),
+                  ),
+                  GoRoute(
+                    path: 'habit/:id',
+                    parentNavigatorKey: _rootNavigatorKey,
+                    builder: (BuildContext context, GoRouterState state) =>
+                        HabitDetailsScreen(
+                          habitId: state.pathParameters['id']!,
+                        ),
                   ),
                 ],
               ),

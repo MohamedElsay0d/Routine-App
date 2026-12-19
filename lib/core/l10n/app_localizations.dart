@@ -487,6 +487,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose at least one day'**
   String get chooseAtLeastOneDay;
+
+  /// No description provided for @habitDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit details'**
+  String get habitDetails;
+
+  /// No description provided for @yourRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'YOUR ROUTINE'**
+  String get yourRoutine;
+
+  /// No description provided for @oneDayAtATime.
+  ///
+  /// In en, this message translates to:
+  /// **'One day at a time.'**
+  String get oneDayAtATime;
+
+  /// No description provided for @weekdayInitialMon.
+  ///
+  /// In en, this message translates to:
+  /// **'M'**
+  String get weekdayInitialMon;
+
+  /// No description provided for @weekdayInitialTue.
+  ///
+  /// In en, this message translates to:
+  /// **'T'**
+  String get weekdayInitialTue;
+
+  /// No description provided for @weekdayInitialWed.
+  ///
+  /// In en, this message translates to:
+  /// **'W'**
+  String get weekdayInitialWed;
+
+  /// No description provided for @weekdayInitialThu.
+  ///
+  /// In en, this message translates to:
+  /// **'T'**
+  String get weekdayInitialThu;
+
+  /// No description provided for @weekdayInitialFri.
+  ///
+  /// In en, this message translates to:
+  /// **'F'**
+  String get weekdayInitialFri;
+
+  /// No description provided for @weekdayInitialSat.
+  ///
+  /// In en, this message translates to:
+  /// **'S'**
+  String get weekdayInitialSat;
+
+  /// No description provided for @weekdayInitialSun.
+  ///
+  /// In en, this message translates to:
+  /// **'S'**
+  String get weekdayInitialSun;
+
+  /// No description provided for @percentCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% completed'**
+  String percentCompleted(int percent);
+
+  /// No description provided for @notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get notes;
+
+  /// No description provided for @addNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note'**
+  String get addNote;
+
+  /// No description provided for @noteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Leave my shoes by the door the night before.'**
+  String get noteHint;
+
+  /// No description provided for @saveNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Save note'**
+  String get saveNote;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
 }
 
 class _AppLocalizationsDelegate

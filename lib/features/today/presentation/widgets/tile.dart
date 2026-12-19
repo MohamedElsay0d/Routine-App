@@ -11,12 +11,14 @@ class Tile extends StatelessWidget {
     required this.accent,
     required this.done,
     required this.onTap,
+    required this.onDetailsTap,
   });
 
   final HabitModel habit;
   final Color accent;
   final bool done;
   final VoidCallback onTap;
+  final VoidCallback onDetailsTap;
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -30,7 +32,7 @@ class Tile extends StatelessWidget {
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () {}, // TODO : will change to details of Habit
+        onTap: onDetailsTap, // TODO : will change to details of Habit
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.space12,
@@ -85,4 +87,3 @@ class Tile extends StatelessWidget {
     );
   }
 }
-

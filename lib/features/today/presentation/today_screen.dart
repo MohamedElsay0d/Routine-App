@@ -117,6 +117,8 @@ class TodayScreen extends StatelessWidget {
                           palette.habitAccents.length],
                   done: vm.isCompleted(habit.id),
                   onTap: () => vm.toggleHabit(habit.id),
+                  onDetailsTap: () =>
+                      context.push(AppRoutes.habitDetails(habit.id)),
                 ),
               ),
             const SizedBox(height: AppSpacing.space32),

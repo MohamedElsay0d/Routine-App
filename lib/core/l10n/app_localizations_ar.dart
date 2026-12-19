@@ -257,4 +257,57 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get chooseAtLeastOneDay => 'اختار يوم واحد على الأقل';
+
+  @override
+  String get habitDetails => 'تفاصيل العادة';
+
+  @override
+  String get yourRoutine => 'روتينك';
+
+  @override
+  String get oneDayAtATime => 'يوم بيوم.';
+
+  @override
+  String get weekdayInitialMon => 'ن';
+
+  @override
+  String get weekdayInitialTue => 'ث';
+
+  @override
+  String get weekdayInitialWed => 'ر';
+
+  @override
+  String get weekdayInitialThu => 'خ';
+
+  @override
+  String get weekdayInitialFri => 'ج';
+
+  @override
+  String get weekdayInitialSat => 'س';
+
+  @override
+  String get weekdayInitialSun => 'ح';
+
+  @override
+  String percentCompleted(int percent) {
+    return '$percent% مكتمل';
+  }
+
+  @override
+  String get notes => 'ملاحظات';
+
+  @override
+  String get addNote => 'ضيف ملاحظة';
+
+  @override
+  String get noteHint => 'مثلاً: سيب الجزمة عند الباب من بالليل.';
+
+  @override
+  String get saveNote => 'احفظ الملاحظة';
+
+  @override
+  String get edit => 'تعديل';
+
+  @override
+  String get delete => 'حذف';
 }
