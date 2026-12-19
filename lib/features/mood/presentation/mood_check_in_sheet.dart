@@ -118,7 +118,7 @@ class _MoodCheckInSheetState extends State<MoodCheckInSheet> {
                 width: double.infinity,
                 child: FilledButton(
                   onPressed: () =>
-                      Navigator.of(context).pop(), // TODO: need to Upgrade
+                      Navigator.of(context).pop(), 
                   child: Text(l10n.saveCheckIn),
                 ),
               ),

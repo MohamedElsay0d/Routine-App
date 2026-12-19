@@ -129,5 +129,13 @@
   "weekdayInitialThu": "T",
   "weekdayInitialFri": "F",
   "weekdayInitialSat": "S",
-  "weekdayInitialSun": "S"
+  "weekdayInitialSun": "S",
+  "percentCompleted": "{percent}% completed",
+  "@percentCompleted": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  }
 }

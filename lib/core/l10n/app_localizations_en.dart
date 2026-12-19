@@ -277,4 +277,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weekdayInitialSun => 'S';
+
+  @override
+  String percentCompleted(int percent) {
+    return '$percent% completed';
+  }
 }

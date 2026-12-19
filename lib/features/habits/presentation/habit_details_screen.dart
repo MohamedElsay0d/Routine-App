@@ -5,6 +5,7 @@ import 'package:routine_app/core/l10n/app_localizations.dart';
 import 'package:routine_app/core/theme/app_spacing.dart';
 import 'package:routine_app/features/habits/domain/habit_model.dart';
 import 'package:routine_app/features/habits/domain/habit_streak.dart';
+import 'package:routine_app/features/habits/presentation/widgets/month_calendar_card.dart';
 import 'package:routine_app/features/habits/presentation/widgets/streak_card.dart';
 import 'package:routine_app/features/habits/presentation/widgets/week_strip.dart';
 import 'package:routine_app/features/today/presentation/today_view_model.dart';
@@ -90,6 +91,12 @@ class _DetailsContent extends StatelessWidget {
         StreakCard(streak: streak),
         const SizedBox(height: AppSpacing.space16),
         WeekStrip(today: today, completedDateKeys: completedDateKeys),
+        const SizedBox(height: AppSpacing.space12),
+        MonthCalendarCard(
+          habit: habit,
+          today: today,
+          completedDateKeys: completedDateKeys,
+        ),
       ],
     );
   }

@@ -74,5 +74,7 @@
   "weekdayInitialThu": "خ",
   "weekdayInitialFri": "ج",
   "weekdayInitialSat": "س",
-  "weekdayInitialSun": "ح"
+  "weekdayInitialSun": "ح",
+  "percentCompleted": "{percent}% مكتمل"
+
 }

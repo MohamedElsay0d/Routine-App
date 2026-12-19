@@ -287,4 +287,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get weekdayInitialSun => 'ح';
+
+  @override
+  String percentCompleted(int percent) {
+    return '$percent% مكتمل';
+  }
 }
