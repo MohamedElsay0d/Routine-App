@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:routine_app/core/l10n/app_localizations.dart';
+import 'package:routine_app/core/router/app_router.dart';
 import 'package:routine_app/core/theme/app_spacing.dart';
 import 'package:routine_app/features/habits/domain/habit_model.dart';
 import 'package:routine_app/features/habits/domain/habit_streak.dart';
@@ -115,8 +116,14 @@ class _DetailsContent extends StatelessWidget {
           },
         ),
         const SizedBox(height: AppSpacing.space24),
-        // TODO: need to action
-        HabitActionsRow(onEdit: () {}, onDelete: () {}),
+
+        HabitActionsRow(
+          onEdit: () {
+            context.push(AppRoutes.habitEdit(habit.id));
+          },
+          // TODO: need to action
+          onDelete: () {},
+        ),
       ],
     );
   }

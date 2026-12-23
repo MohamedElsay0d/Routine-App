@@ -143,5 +143,8 @@
   "noteHint": "e.g. Leave my shoes by the door the night before.",
   "saveNote": "Save note",
   "edit": "Edit",
-  "delete": "Delete"
+  "delete": "Delete",
+  "habitSettings": "HABIT SETTINGS",
+  "editHabit": "Edit habit",
+  "editHabitSubtitle": "Adjust your routine as your days change."
 }

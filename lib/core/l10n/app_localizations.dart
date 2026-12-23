@@ -589,6 +589,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete'**
   String get delete;
+
+  /// No description provided for @habitSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'HABIT SETTINGS'**
+  String get habitSettings;
+
+  /// No description provided for @editHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit habit'**
+  String get editHabit;
+
+  /// No description provided for @editHabitSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust your routine as your days change.'**
+  String get editHabitSubtitle;
 }
 
 class _AppLocalizationsDelegate

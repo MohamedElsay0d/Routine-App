@@ -310,4 +310,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get delete => 'حذف';
+
+  @override
+  String get habitSettings => 'إعدادات العادة';
+
+  @override
+  String get editHabit => 'تعديل العادة';
+
+  @override
+  String get editHabitSubtitle => 'ظبّط روتينك على ما أيامك بتتغيّر.';
 }
