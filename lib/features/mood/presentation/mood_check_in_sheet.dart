@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:routine_app/core/l10n/app_localizations.dart';
 import 'package:routine_app/core/theme/app_spacing.dart';
+import 'package:routine_app/features/journal/domain/journal_entry_model.dart';
+import 'package:routine_app/features/journal/presentation/journal_view_model.dart';
 import 'package:routine_app/features/mood/presentation/widgets/mood_tile.dart';
 
 class MoodCheckInSheet extends StatefulWidget {
@@ -11,8 +14,16 @@ class MoodCheckInSheet extends StatefulWidget {
 }
 
 class _MoodCheckInSheetState extends State<MoodCheckInSheet> {
-  int _selected = 1;
+  late int _selected;
   final TextEditingController _noteController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    final entry = context.read<JournalViewModel>().todayEntry;
+    _selected = entry?.mood.index ?? MoodLevel.good.index;
+    _noteController.text = entry?.note ?? '';
+  }
 
   @override
   void dispose() {
@@ -117,8 +128,7 @@ class _MoodCheckInSheetState extends State<MoodCheckInSheet> {
               SizedBox(
                 width: double.infinity,
                 child: FilledButton(
-                  onPressed: () =>
-                      Navigator.of(context).pop(), 
+                  onPressed: () => _save(context),
                   child: Text(l10n.saveCheckIn),
                 ),
               ),
@@ -127,5 +137,15 @@ class _MoodCheckInSheetState extends State<MoodCheckInSheet> {
         ),
       ),
     );
+  }
+
+  Future<void> _save(BuildContext context) async {
+    final vm = context.read<JournalViewModel>();
+    await vm.saveCheckIn(
+      mood: MoodLevel.values[_selected],
+      note: _noteController.text,
+    );
+    if (!context.mounted) return;
+    Navigator.of(context).pop();
   }
 }

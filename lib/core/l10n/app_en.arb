@@ -162,5 +162,10 @@
       }
     }
   },
-  "keepHabit": "Keep habit"
+  "keepHabit": "Keep habit",
+  "journalLabel": "MOOD JOURNAL",
+  "journalSubtitle": "A quiet space to notice how you feel.",
+  "journalEmptyTitle": "No entries yet",
+  "journalEmptyBody": "Log how you feel today. A few words are enough.",
+  "logYourMood": "Log your mood"
 }
