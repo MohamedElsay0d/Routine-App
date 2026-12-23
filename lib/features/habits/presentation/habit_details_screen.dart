@@ -65,7 +65,6 @@ class HabitDetailsScreen extends StatelessWidget {
 
 class _DetailsContent extends StatelessWidget {
   const _DetailsContent({
-    super.key,
     required this.habit,
     required this.streak,
     required this.today,
@@ -75,7 +74,7 @@ class _DetailsContent extends StatelessWidget {
   });
 
   final HabitModel habit;
-  final streak;
+  final dynamic streak;
   final DateTime today;
   final Set<String> completedDateKeys;
   final Future<void> Function(String? note) onSaveNote;
