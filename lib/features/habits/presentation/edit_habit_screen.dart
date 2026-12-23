@@ -141,16 +141,6 @@ class _EditHabitView extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: AppSpacing.space8),
-                  TextButton.icon(
-                    onPressed: () {
-                      // TODO: delete confirmation sheet
-                    },
-                    style: TextButton.styleFrom(
-                      foregroundColor: scheme.error,
-                    ),
-                    icon: const Icon(Icons.delete_outline, size: 20),
-                    label: Text(l10n.deleteHabit),
-                  ),
                 ],
               ),
             ),
@@ -256,9 +246,8 @@ Future<void> _onSave(BuildContext context, HabitFormViewModel vm) async {
       HabitFormError.nameRequired => l10n.habitNameRequired,
       HabitFormError.noDaySelected => l10n.chooseAtLeastOneDay,
     };
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
     return;
   }
 

@@ -643,6 +643,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete habit'**
   String get deleteHabit;
+
+  /// No description provided for @deleteHabitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this habit?'**
+  String get deleteHabitTitle;
+
+  /// No description provided for @deleteHabitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} and its history will be permanently deleted.'**
+  String deleteHabitBody(String title);
+
+  /// No description provided for @keepHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep habit'**
+  String get keepHabit;
 }
 
 class _AppLocalizationsDelegate

@@ -68,5 +68,10 @@ class TodayViewModel extends ChangeNotifier {
     _habits = _repo.getHabits();
     notifyListeners();
   }
-  
+    Future<void> deleteHabit(String habitId) async {
+    await _repo.deleteHabit(habitId);
+    _habits = _repo.getHabits();
+    _completedIds = _repo.completedIdsOn(_today);
+    notifyListeners();
+  }
 }

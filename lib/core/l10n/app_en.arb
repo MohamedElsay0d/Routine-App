@@ -152,5 +152,15 @@
   "reminder": "Reminder",
   "timeLabel": "Time",
   "saveChanges": "Save changes",
-  "deleteHabit": "Delete habit"
+  "deleteHabit": "Delete habit",
+  "deleteHabitTitle": "Delete this habit?",
+  "deleteHabitBody": "{title} and its history will be permanently deleted.",
+  "@deleteHabitBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "keepHabit": "Keep habit"
 }

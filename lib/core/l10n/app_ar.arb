@@ -90,5 +90,8 @@
   "reminder": "تذكير",
   "timeLabel": "الوقت",
   "saveChanges": "احفظ التعديلات",
-  "deleteHabit": "احذف العادة"
+  "deleteHabit": "احذف العادة",
+  "deleteHabitTitle": "تحذف العادة دي؟",
+  "deleteHabitBody": "هيتم حذف {title} وكل تاريخها نهائيًا.",
+  "keepHabit": "خلّيها"
 }

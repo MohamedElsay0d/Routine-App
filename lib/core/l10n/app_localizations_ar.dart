@@ -337,4 +337,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deleteHabit => 'احذف العادة';
+
+  @override
+  String get deleteHabitTitle => 'تحذف العادة دي؟';
+
+  @override
+  String deleteHabitBody(String title) {
+    return 'هيتم حذف $title وكل تاريخها نهائيًا.';
+  }
+
+  @override
+  String get keepHabit => 'خلّيها';
 }

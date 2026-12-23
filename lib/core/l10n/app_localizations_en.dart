@@ -327,4 +327,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteHabit => 'Delete habit';
+
+  @override
+  String get deleteHabitTitle => 'Delete this habit?';
+
+  @override
+  String deleteHabitBody(String title) {
+    return '$title and its history will be permanently deleted.';
+  }
+
+  @override
+  String get keepHabit => 'Keep habit';
 }
