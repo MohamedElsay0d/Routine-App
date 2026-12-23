@@ -32,7 +32,7 @@ class Tile extends StatelessWidget {
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: onDetailsTap, // TODO : will change to details of Habit
+        onTap: onDetailsTap, 
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.space12,

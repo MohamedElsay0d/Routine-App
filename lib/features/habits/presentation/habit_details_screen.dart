@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:routine_app/core/l10n/app_localizations.dart';
+import 'package:routine_app/core/router/app_router.dart';
 import 'package:routine_app/core/theme/app_spacing.dart';
 import 'package:routine_app/features/habits/domain/habit_model.dart';
 import 'package:routine_app/features/habits/domain/habit_streak.dart';
+import 'package:routine_app/features/habits/presentation/widgets/delete_habit_sheet.dart';
 import 'package:routine_app/features/habits/presentation/widgets/habit_actions_row.dart';
 import 'package:routine_app/features/habits/presentation/widgets/habit_notes_section.dart';
 import 'package:routine_app/features/habits/presentation/widgets/month_calendar_card.dart';
@@ -46,6 +48,16 @@ class HabitDetailsScreen extends StatelessWidget {
               today: vm.today,
               completedDateKeys: completedDateKeys,
               onSaveNote: (note) => vm.updateHabit(habit.copyWith(notes: note)),
+              onDelete: () async {
+                final confirmed = await showDeleteHabitSheet(
+                  context,
+                  habitTitle: habit.title,
+                );
+                if (confirmed != true || !context.mounted) return;
+                await vm.deleteHabit(habit.id);
+                if (!context.mounted) return;
+                context.pop();
+              },
             ),
     );
   }
@@ -53,19 +65,20 @@ class HabitDetailsScreen extends StatelessWidget {
 
 class _DetailsContent extends StatelessWidget {
   const _DetailsContent({
-    super.key,
     required this.habit,
     required this.streak,
     required this.today,
     required this.completedDateKeys,
     required this.onSaveNote,
+    required this.onDelete,
   });
 
   final HabitModel habit;
-  final streak;
+  final dynamic streak;
   final DateTime today;
   final Set<String> completedDateKeys;
   final Future<void> Function(String? note) onSaveNote;
+  final VoidCallback onDelete;
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -115,8 +128,13 @@ class _DetailsContent extends StatelessWidget {
           },
         ),
         const SizedBox(height: AppSpacing.space24),
-        // TODO: need to action
-        HabitActionsRow(onEdit: () {}, onDelete: () {}),
+
+        HabitActionsRow(
+          onEdit: () {
+            context.push(AppRoutes.habitEdit(habit.id));
+          },
+          onDelete: onDelete,
+        ),
       ],
     );
   }

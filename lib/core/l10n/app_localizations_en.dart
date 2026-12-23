@@ -300,4 +300,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get delete => 'Delete';
+
+  @override
+  String get habitSettings => 'HABIT SETTINGS';
+
+  @override
+  String get editHabit => 'Edit habit';
+
+  @override
+  String get editHabitSubtitle => 'Adjust your routine as your days change.';
+
+  @override
+  String get frequency => 'Frequency';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get reminder => 'Reminder';
+
+  @override
+  String get timeLabel => 'Time';
+
+  @override
+  String get saveChanges => 'Save changes';
+
+  @override
+  String get deleteHabit => 'Delete habit';
+
+  @override
+  String get deleteHabitTitle => 'Delete this habit?';
+
+  @override
+  String deleteHabitBody(String title) {
+    return '$title and its history will be permanently deleted.';
+  }
+
+  @override
+  String get keepHabit => 'Keep habit';
 }

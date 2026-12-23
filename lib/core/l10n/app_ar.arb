@@ -81,5 +81,17 @@
   "noteHint": "مثلاً: سيب الجزمة عند الباب من بالليل.",
   "saveNote": "احفظ الملاحظة",
   "edit": "تعديل",
-  "delete": "حذف"
+  "delete": "حذف",
+  "habitSettings": "إعدادات العادة",
+  "editHabit": "تعديل العادة",
+  "editHabitSubtitle": "ظبّط روتينك على ما أيامك بتتغيّر.",
+  "frequency": "التكرار",
+  "done": "تم",
+  "reminder": "تذكير",
+  "timeLabel": "الوقت",
+  "saveChanges": "احفظ التعديلات",
+  "deleteHabit": "احذف العادة",
+  "deleteHabitTitle": "تحذف العادة دي؟",
+  "deleteHabitBody": "هيتم حذف {title} وكل تاريخها نهائيًا.",
+  "keepHabit": "خلّيها"
 }

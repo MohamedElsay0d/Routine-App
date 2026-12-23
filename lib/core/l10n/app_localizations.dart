@@ -589,6 +589,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete'**
   String get delete;
+
+  /// No description provided for @habitSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'HABIT SETTINGS'**
+  String get habitSettings;
+
+  /// No description provided for @editHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit habit'**
+  String get editHabit;
+
+  /// No description provided for @editHabitSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust your routine as your days change.'**
+  String get editHabitSubtitle;
+
+  /// No description provided for @frequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequency'**
+  String get frequency;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder'**
+  String get reminder;
+
+  /// No description provided for @timeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get timeLabel;
+
+  /// No description provided for @saveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get saveChanges;
+
+  /// No description provided for @deleteHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete habit'**
+  String get deleteHabit;
+
+  /// No description provided for @deleteHabitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this habit?'**
+  String get deleteHabitTitle;
+
+  /// No description provided for @deleteHabitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} and its history will be permanently deleted.'**
+  String deleteHabitBody(String title);
+
+  /// No description provided for @keepHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep habit'**
+  String get keepHabit;
 }
 
 class _AppLocalizationsDelegate

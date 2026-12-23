@@ -45,6 +45,9 @@ class StepOneForm extends StatelessWidget {
             filled: true,
             fillColor: scheme.surface,
           ),
+          onTapOutside: (event) {
+            FocusScope.of(context).unfocus();
+          },
         ),
         const SizedBox(height: AppSpacing.space24),
         Text(l10n.chooseIcon, style: text.titleMedium),
