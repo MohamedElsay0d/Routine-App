@@ -309,4 +309,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get editHabitSubtitle => 'Adjust your routine as your days change.';
+
+  @override
+  String get frequency => 'Frequency';
+
+  @override
+  String get done => 'Done';
 }

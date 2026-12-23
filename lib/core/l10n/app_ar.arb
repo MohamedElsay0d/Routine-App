@@ -84,5 +84,7 @@
   "delete": "حذف",
   "habitSettings": "إعدادات العادة",
   "editHabit": "تعديل العادة",
-  "editHabitSubtitle": "ظبّط روتينك على ما أيامك بتتغيّر."
+  "editHabitSubtitle": "ظبّط روتينك على ما أيامك بتتغيّر.",
+  "frequency": "التكرار",
+  "done": "تم"
 }

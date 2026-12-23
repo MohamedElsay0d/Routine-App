@@ -607,6 +607,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Adjust your routine as your days change.'**
   String get editHabitSubtitle;
+
+  /// No description provided for @frequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequency'**
+  String get frequency;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
 }
 
 class _AppLocalizationsDelegate

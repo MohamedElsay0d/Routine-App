@@ -146,5 +146,7 @@
   "delete": "Delete",
   "habitSettings": "HABIT SETTINGS",
   "editHabit": "Edit habit",
-  "editHabitSubtitle": "Adjust your routine as your days change."
+  "editHabitSubtitle": "Adjust your routine as your days change.",
+  "frequency": "Frequency",
+  "done": "Done"
 }

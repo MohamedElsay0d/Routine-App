@@ -319,4 +319,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get editHabitSubtitle => 'ظبّط روتينك على ما أيامك بتتغيّر.';
+
+  @override
+  String get frequency => 'التكرار';
+
+  @override
+  String get done => 'تم';
 }
