@@ -4,9 +4,11 @@ import 'package:provider/provider.dart';
 import 'package:routine_app/core/l10n/app_localizations.dart';
 import 'package:routine_app/core/theme/app_radius.dart';
 import 'package:routine_app/core/theme/app_spacing.dart';
+import 'package:routine_app/core/utils/date_key.dart';
 import 'package:routine_app/features/habits/presentation/habit_form_view_model.dart';
 import 'package:routine_app/features/habits/presentation/step_two_form.dart';
 import 'package:routine_app/features/habits/presentation/widgets/frequency_sheet.dart';
+import 'package:routine_app/features/habits/presentation/widgets/habit_reminder_card.dart';
 import 'package:routine_app/features/today/presentation/today_view_model.dart';
 
 class EditHabitScreen extends StatelessWidget {
@@ -47,68 +49,119 @@ class _EditHabitView extends StatelessWidget {
       ),
       body: SafeArea(
         top: false,
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.space20,
-            AppSpacing.space20,
-            AppSpacing.space20,
-            AppSpacing.space24,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                l10n.habitSettings,
-                style: text.labelSmall?.copyWith(color: scheme.primary),
-              ),
-              const SizedBox(height: AppSpacing.space4),
-              Text(l10n.editHabit, style: text.headlineMedium),
-              const SizedBox(height: AppSpacing.space4),
-              Text(
-                l10n.editHabitSubtitle,
-                style: text.bodyMedium?.copyWith(
-                  color: scheme.onSurfaceVariant,
+        child: Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.space20,
+                  AppSpacing.space20,
+                  AppSpacing.space20,
+                  AppSpacing.space24,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.habitSettings,
+                      style: text.labelSmall?.copyWith(color: scheme.primary),
+                    ),
+                    const SizedBox(height: AppSpacing.space4),
+                    Text(l10n.editHabit, style: text.headlineMedium),
+                    const SizedBox(height: AppSpacing.space4),
+                    Text(
+                      l10n.editHabitSubtitle,
+                      style: text.bodyMedium?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.space12),
+                    Text(
+                      l10n.habitNameLabel,
+                      style: text.labelMedium?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.space4),
+                    TextField(
+                      controller: vm.nameController,
+                      textInputAction: TextInputAction.done,
+                      decoration: InputDecoration(
+                        hintText: l10n.habitNameHint,
+                        filled: true,
+                        fillColor: scheme.surface,
+                      ),
+                      onTapOutside: (event) {
+                        FocusScope.of(context).unfocus();
+                      },
+                    ),
+                    const SizedBox(height: AppSpacing.space16),
+                    Text(
+                      l10n.frequency,
+                      style: text.labelMedium?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.space4),
+                    _FrequencyField(
+                      value: _frequencySummary(l10n, vm),
+                      onTap: () => showFrequencySheet(context, vm),
+                    ),
+                    const SizedBox(height: AppSpacing.space16),
+                    HabitReminderCard(
+                      title: l10n.reminder,
+                      reminderEnabled: vm.reminderEnabled,
+                      onReminderChanged: vm.setReminderEnabled,
+                      timeLabel: l10n.timeLabel,
+                      time: vm.reminderTime,
+                      onTimeTap: () => _pickReminderTime(context, vm),
+                      startDateLabel: l10n.startDate,
+                      startDate: vm.startDate,
+                      onStartDateTap: () => _pickStartDate(context, vm),
+                    ),
+                  ],
                 ),
               ),
-              const SizedBox(height: AppSpacing.space12),
-              Text(
-                l10n.habitNameLabel,
-                style: text.labelMedium?.copyWith(
-                  color: scheme.onSurfaceVariant,
-                ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.space20,
+                AppSpacing.space12,
+                AppSpacing.space20,
+                AppSpacing.space8,
               ),
-              const SizedBox(height: AppSpacing.space4),
-              TextField(
-                controller: vm.nameController,
-                textInputAction: TextInputAction.done,
-                decoration: InputDecoration(
-                  hintText: l10n.habitNameHint,
-                  filled: true,
-                  fillColor: scheme.surface,
-                ),
-                onTapOutside: (event) {
-                  FocusScope.of(context).unfocus();
-                },
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton(
+                      onPressed: () => _onSave(context, vm),
+                      child: Text(l10n.saveChanges),
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.space8),
+                  TextButton.icon(
+                    onPressed: () {
+                      // TODO: delete confirmation sheet
+                    },
+                    style: TextButton.styleFrom(
+                      foregroundColor: scheme.error,
+                    ),
+                    icon: const Icon(Icons.delete_outline, size: 20),
+                    label: Text(l10n.deleteHabit),
+                  ),
+                ],
               ),
-              const SizedBox(height: AppSpacing.space16),
-              Text(
-                l10n.frequency,
-                style: text.labelMedium?.copyWith(
-                  color: scheme.onSurfaceVariant,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.space4),
-              _FrequencyField(
-                value: _frequencySummary(l10n, vm),
-                onTap: () => showFrequencySheet(context, vm),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
   }
 }
+
+// TODO : Refactor
 
 String _frequencySummary(AppLocalizations l10n, HabitFormViewModel vm) {
   if (vm.frequency == HabitFrequency.daily) return l10n.frequencyDaily;
@@ -171,4 +224,45 @@ class _FrequencyField extends StatelessWidget {
       ),
     );
   }
+}
+
+Future<void> _pickReminderTime(
+  BuildContext context,
+  HabitFormViewModel vm,
+) async {
+  final TimeOfDay? picked = await showTimePicker(
+    context: context,
+    initialTime: vm.reminderTime,
+  );
+  if (picked != null) vm.setReminderTime(picked);
+}
+
+Future<void> _pickStartDate(BuildContext context, HabitFormViewModel vm) async {
+  final DateTime today = dateOnly(DateTime.now());
+  final DateTime? picked = await showDatePicker(
+    context: context,
+    initialDate: vm.startDate,
+    firstDate: DateTime(2000),
+    lastDate: DateTime(today.year + 3, today.month, today.day),
+  );
+  if (picked != null) vm.setStartDate(picked);
+}
+
+Future<void> _onSave(BuildContext context, HabitFormViewModel vm) async {
+  final l10n = AppLocalizations.of(context);
+  final error = vm.validate();
+  if (error != null) {
+    final message = switch (error) {
+      HabitFormError.nameRequired => l10n.habitNameRequired,
+      HabitFormError.noDaySelected => l10n.chooseAtLeastOneDay,
+    };
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
+    return;
+  }
+
+  await context.read<TodayViewModel>().updateHabit(vm.build());
+  if (!context.mounted) return;
+  context.pop();
 }

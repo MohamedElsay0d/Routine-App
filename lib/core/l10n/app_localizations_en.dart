@@ -315,4 +315,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get done => 'Done';
+
+  @override
+  String get reminder => 'Reminder';
+
+  @override
+  String get timeLabel => 'Time';
+
+  @override
+  String get saveChanges => 'Save changes';
+
+  @override
+  String get deleteHabit => 'Delete habit';
 }

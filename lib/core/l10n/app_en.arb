@@ -148,5 +148,9 @@
   "editHabit": "Edit habit",
   "editHabitSubtitle": "Adjust your routine as your days change.",
   "frequency": "Frequency",
-  "done": "Done"
+  "done": "Done",
+  "reminder": "Reminder",
+  "timeLabel": "Time",
+  "saveChanges": "Save changes",
+  "deleteHabit": "Delete habit"
 }

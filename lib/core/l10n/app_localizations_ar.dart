@@ -325,4 +325,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get done => 'تم';
+
+  @override
+  String get reminder => 'تذكير';
+
+  @override
+  String get timeLabel => 'الوقت';
+
+  @override
+  String get saveChanges => 'احفظ التعديلات';
+
+  @override
+  String get deleteHabit => 'احذف العادة';
 }
