@@ -93,5 +93,10 @@
   "deleteHabit": "احذف العادة",
   "deleteHabitTitle": "تحذف العادة دي؟",
   "deleteHabitBody": "هيتم حذف {title} وكل تاريخها نهائيًا.",
-  "keepHabit": "خلّيها"
+  "keepHabit": "خلّيها",
+  "journalLabel": "يوميات المزاج",
+  "journalSubtitle": "مساحة هادية تاخد بالك فيها من إحساسك.",
+  "journalEmptyTitle": "لسه مفيش يوميات",
+  "journalEmptyBody": "سجّل إحساسك النهارده. كلمتين كفاية.",
+  "logYourMood": "سجّل إحساسك"
 }

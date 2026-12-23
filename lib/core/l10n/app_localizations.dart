@@ -661,6 +661,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep habit'**
   String get keepHabit;
+
+  /// No description provided for @journalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'MOOD JOURNAL'**
+  String get journalLabel;
+
+  /// No description provided for @journalSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A quiet space to notice how you feel.'**
+  String get journalSubtitle;
+
+  /// No description provided for @journalEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No entries yet'**
+  String get journalEmptyTitle;
+
+  /// No description provided for @journalEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Log how you feel today. A few words are enough.'**
+  String get journalEmptyBody;
+
+  /// No description provided for @logYourMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your mood'**
+  String get logYourMood;
 }
 
 class _AppLocalizationsDelegate

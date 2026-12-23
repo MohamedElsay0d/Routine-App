@@ -348,4 +348,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get keepHabit => 'خلّيها';
+
+  @override
+  String get journalLabel => 'يوميات المزاج';
+
+  @override
+  String get journalSubtitle => 'مساحة هادية تاخد بالك فيها من إحساسك.';
+
+  @override
+  String get journalEmptyTitle => 'لسه مفيش يوميات';
+
+  @override
+  String get journalEmptyBody => 'سجّل إحساسك النهارده. كلمتين كفاية.';
+
+  @override
+  String get logYourMood => 'سجّل إحساسك';
 }

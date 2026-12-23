@@ -338,4 +338,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get keepHabit => 'Keep habit';
+
+  @override
+  String get journalLabel => 'MOOD JOURNAL';
+
+  @override
+  String get journalSubtitle => 'A quiet space to notice how you feel.';
+
+  @override
+  String get journalEmptyTitle => 'No entries yet';
+
+  @override
+  String get journalEmptyBody =>
+      'Log how you feel today. A few words are enough.';
+
+  @override
+  String get logYourMood => 'Log your mood';
 }

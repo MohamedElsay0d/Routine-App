@@ -5,6 +5,8 @@ import 'package:routine_app/core/storage/app_storage.dart';
 import 'package:routine_app/core/theme/app_theme.dart';
 import 'package:routine_app/core/l10n/app_localizations.dart';
 import 'package:routine_app/features/habits/data/habit_repo.dart';
+import 'package:routine_app/features/journal/data/journal_repo.dart';
+import 'package:routine_app/features/journal/presentation/journal_view_model.dart';
 import 'package:routine_app/features/today/presentation/today_view_model.dart';
 
 Future<void> main() async {
@@ -50,8 +52,11 @@ class _RoutineAppState extends State<RoutineApp> {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (_) => TodayViewModel(HabitRepo()),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => TodayViewModel(HabitRepo())),
+        ChangeNotifierProvider(create: (_) => JournalViewModel(JournalRepo())),
+      ],
       child: MaterialApp.router(
         routerConfig: AppRouter.router,    
         onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
