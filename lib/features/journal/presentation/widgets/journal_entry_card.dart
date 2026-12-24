@@ -5,7 +5,7 @@ import 'package:routine_app/features/journal/domain/journal_entry_model.dart';
 const List<String> _moodEmojis = <String>['😄', '🙂', '😐', '😕', '😞'];
 
 class JournalEntryCard extends StatelessWidget {
-  const JournalEntryCard({
+  const JournalEntryCard({super.key, 
     required this.entry,
     required this.moodLabel,
     required this.timeLabel,

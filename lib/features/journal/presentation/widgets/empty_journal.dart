@@ -4,7 +4,7 @@ import 'package:routine_app/core/theme/app_radius.dart';
 import 'package:routine_app/core/theme/app_spacing.dart';
 
 class EmptyJournal extends StatelessWidget {
-  const EmptyJournal({required this.onLogMood});
+  const EmptyJournal({super.key, required this.onLogMood});
 
   final VoidCallback onLogMood;
 
