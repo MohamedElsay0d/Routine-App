@@ -354,4 +354,77 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logYourMood => 'Log your mood';
+
+  @override
+  String get statsActivityTitle => 'Your activity';
+
+  @override
+  String get statsActivitySubtitle => 'Notice what\'s becoming a routine.';
+
+  @override
+  String get completionLabel => 'COMPLETION';
+
+  @override
+  String get last7Days => 'Last 7 days';
+
+  @override
+  String get dailyHabitsCompleted => 'Daily habits completed';
+
+  @override
+  String get bestStreak => 'Best streak';
+
+  @override
+  String get totalCheckIns => 'Total check-ins';
+
+  @override
+  String daysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get viewHeatmap => 'View heatmap';
+
+  @override
+  String get yourProgress => 'YOUR PROGRESS';
+
+  @override
+  String get statsEmptySubtitle => 'Small habits add up, one day at a time.';
+
+  @override
+  String get statsEmptyTitle => 'No stats yet';
+
+  @override
+  String get statsEmptyBody =>
+      'Check off a habit to start seeing patterns in your routine.';
+
+  @override
+  String get goToToday => 'Go to Today';
+
+  @override
+  String get heatmapTitle => 'Habit heatmap';
+
+  @override
+  String get heatmapSubtitle => 'A quiet look at the past five weeks.';
+
+  @override
+  String get dateRangeLabel => 'Date range';
+
+  @override
+  String get last5Weeks => 'Last 5 weeks';
+
+  @override
+  String get heatmapLess => 'Less';
+
+  @override
+  String get heatmapMore => 'More';
+
+  @override
+  String get heatmapCaption =>
+      'Darker days show more habits completed. Blank days are a normal part of any routine.';
 }

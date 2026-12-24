@@ -691,6 +691,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Log your mood'**
   String get logYourMood;
+
+  /// No description provided for @statsActivityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your activity'**
+  String get statsActivityTitle;
+
+  /// No description provided for @statsActivitySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notice what\'s becoming a routine.'**
+  String get statsActivitySubtitle;
+
+  /// No description provided for @completionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'COMPLETION'**
+  String get completionLabel;
+
+  /// No description provided for @last7Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get last7Days;
+
+  /// No description provided for @dailyHabitsCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily habits completed'**
+  String get dailyHabitsCompleted;
+
+  /// No description provided for @bestStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Best streak'**
+  String get bestStreak;
+
+  /// No description provided for @totalCheckIns.
+  ///
+  /// In en, this message translates to:
+  /// **'Total check-ins'**
+  String get totalCheckIns;
+
+  /// No description provided for @daysCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String daysCount(int count);
+
+  /// No description provided for @viewHeatmap.
+  ///
+  /// In en, this message translates to:
+  /// **'View heatmap'**
+  String get viewHeatmap;
+
+  /// No description provided for @yourProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'YOUR PROGRESS'**
+  String get yourProgress;
+
+  /// No description provided for @statsEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Small habits add up, one day at a time.'**
+  String get statsEmptySubtitle;
+
+  /// No description provided for @statsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No stats yet'**
+  String get statsEmptyTitle;
+
+  /// No description provided for @statsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check off a habit to start seeing patterns in your routine.'**
+  String get statsEmptyBody;
+
+  /// No description provided for @goToToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Today'**
+  String get goToToday;
+
+  /// No description provided for @heatmapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit heatmap'**
+  String get heatmapTitle;
+
+  /// No description provided for @heatmapSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A quiet look at the past five weeks.'**
+  String get heatmapSubtitle;
+
+  /// No description provided for @dateRangeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date range'**
+  String get dateRangeLabel;
+
+  /// No description provided for @last5Weeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 5 weeks'**
+  String get last5Weeks;
+
+  /// No description provided for @heatmapLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Less'**
+  String get heatmapLess;
+
+  /// No description provided for @heatmapMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get heatmapMore;
+
+  /// No description provided for @heatmapCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Darker days show more habits completed. Blank days are a normal part of any routine.'**
+  String get heatmapCaption;
 }
 
 class _AppLocalizationsDelegate

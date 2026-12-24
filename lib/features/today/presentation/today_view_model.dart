@@ -16,7 +16,7 @@ class TodayViewModel extends ChangeNotifier {
   final DateTime _today;
   List<HabitModel> _habits = const <HabitModel>[];
   Set<String> _completedIds = <String>{};
-    DateTime get today => _today;
+  DateTime get today => _today;
 
   List<HabitModel> get habits => _habits;
   Set<String> get completedIds => _completedIds;
@@ -46,32 +46,38 @@ class TodayViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-    Future<void> addHabit(HabitModel habit) async {
+  Future<void> addHabit(HabitModel habit) async {
     await _repo.addHabit(habit);
     _habits = _repo.getHabits();
     notifyListeners();
   }
 
-    HabitModel? habitById(String id) {
+  HabitModel? habitById(String id) {
     for (final habit in _habits) {
       if (habit.id == id) return habit;
     }
     return null;
   }
 
-    Set<String> completedDateKeysFor(String habitId) {
+  Set<String> completedDateKeysFor(String habitId) {
     return _repo.completedDatesFor(habitId).map(dateKey).toSet();
   }
 
-    Future<void> updateHabit(HabitModel habit) async {
+  Future<void> updateHabit(HabitModel habit) async {
     await _repo.updateHabit(habit);
     _habits = _repo.getHabits();
     notifyListeners();
   }
-    Future<void> deleteHabit(String habitId) async {
+
+  Future<void> deleteHabit(String habitId) async {
     await _repo.deleteHabit(habitId);
     _habits = _repo.getHabits();
     _completedIds = _repo.completedIdsOn(_today);
     notifyListeners();
   }
+
+  Map<DateTime, int> get completionCountsByDate =>
+      _repo.completionCountsByDate();
+
+  int get totalCheckIns => _repo.totalCheckIns;
 }
