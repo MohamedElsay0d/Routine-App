@@ -7,6 +7,7 @@ import 'package:routine_app/core/l10n/app_localizations.dart';
 import 'package:routine_app/features/habits/data/habit_repo.dart';
 import 'package:routine_app/features/journal/data/journal_repo.dart';
 import 'package:routine_app/features/journal/presentation/journal_view_model.dart';
+import 'package:routine_app/features/stats/presentation/stats_view_model.dart';
 import 'package:routine_app/features/today/presentation/today_view_model.dart';
 
 Future<void> main() async {
@@ -55,6 +56,10 @@ class _RoutineAppState extends State<RoutineApp> {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => TodayViewModel(HabitRepo())),
+        ChangeNotifierProvider(
+          create: (context) =>
+              StatsViewModel(context.read<TodayViewModel>()),
+        ),
         ChangeNotifierProvider(create: (_) => JournalViewModel(JournalRepo())),
       ],
       child: MaterialApp.router(
