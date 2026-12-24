@@ -167,5 +167,33 @@
   "journalSubtitle": "A quiet space to notice how you feel.",
   "journalEmptyTitle": "No entries yet",
   "journalEmptyBody": "Log how you feel today. A few words are enough.",
-  "logYourMood": "Log your mood"
+  "logYourMood": "Log your mood",
+  "statsActivityTitle": "Your activity",
+  "statsActivitySubtitle": "Notice what's becoming a routine.",
+  "completionLabel": "COMPLETION",
+  "last7Days": "Last 7 days",
+  "dailyHabitsCompleted": "Daily habits completed",
+  "bestStreak": "Best streak",
+  "totalCheckIns": "Total check-ins",
+  "daysCount": "{count, plural, =1{1 day} other{{count} days}}",
+  "@daysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewHeatmap": "View heatmap",
+  "yourProgress": "YOUR PROGRESS",
+  "statsEmptySubtitle": "Small habits add up, one day at a time.",
+  "statsEmptyTitle": "No stats yet",
+  "statsEmptyBody": "Check off a habit to start seeing patterns in your routine.",
+  "goToToday": "Go to Today",
+  "heatmapTitle": "Habit heatmap",
+  "heatmapSubtitle": "A quiet look at the past five weeks.",
+  "dateRangeLabel": "Date range",
+  "last5Weeks": "Last 5 weeks",
+  "heatmapLess": "Less",
+  "heatmapMore": "More",
+  "heatmapCaption": "Darker days show more habits completed. Blank days are a normal part of any routine."
 }

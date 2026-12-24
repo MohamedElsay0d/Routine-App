@@ -6,6 +6,7 @@ import 'package:routine_app/features/habits/presentation/edit_habit_screen.dart'
 import 'package:routine_app/features/habits/presentation/habit_details_screen.dart';
 import 'package:routine_app/features/journal/presentation/journal_screen.dart';
 import 'package:routine_app/features/setting/presentation/settings_screen.dart';
+import 'package:routine_app/features/stats/presentation/stats_heatmap_screen.dart';
 import 'package:routine_app/features/stats/presentation/stats_screen.dart';
 import 'package:routine_app/features/today/presentation/today_screen.dart';
 
@@ -17,6 +18,7 @@ abstract final class AppRoutes {
   static const String addHabit = '$today/add';
   static String habitDetails(String habitId) => '$today/habit/$habitId';
   static String habitEdit(String habitId) => '$today/habit/$habitId/edit';
+  static const String statsHeatmap = '$stats/heatmap';
 }
 
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -93,6 +95,14 @@ abstract final class AppRouter {
                 path: AppRoutes.stats,
                 builder: (BuildContext context, GoRouterState state) =>
                     const StatsScreen(),
+                routes: <RouteBase>[
+                  GoRoute(
+                    path: 'heatmap',
+                    parentNavigatorKey: _rootNavigatorKey,
+                    builder: (BuildContext context, GoRouterState state) =>
+                        const StatsHeatmapScreen(),
+                  ),
+                ],
               ),
             ],
           ),

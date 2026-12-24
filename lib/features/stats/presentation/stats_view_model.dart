@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:routine_app/features/stats/presentation/domain/stats_calculations.dart';
+import 'package:routine_app/features/stats/domain/stats_calculations.dart';
 import 'package:routine_app/features/today/presentation/today_view_model.dart';
 
 class StatsViewModel extends ChangeNotifier {

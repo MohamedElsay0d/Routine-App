@@ -363,4 +363,79 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get logYourMood => 'سجّل إحساسك';
+
+  @override
+  String get statsActivityTitle => 'نشاطك';
+
+  @override
+  String get statsActivitySubtitle => 'خد بالك إيه اللي بقى روتين في يومك.';
+
+  @override
+  String get completionLabel => 'نسبة الإنجاز';
+
+  @override
+  String get last7Days => 'آخر 7 أيام';
+
+  @override
+  String get dailyHabitsCompleted => 'العادات المكتملة يوميًا';
+
+  @override
+  String get bestStreak => 'أطول سلسلة';
+
+  @override
+  String get totalCheckIns => 'إجمالي الإنجازات';
+
+  @override
+  String daysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يوم',
+      many: '$count يوم',
+      few: '$count أيام',
+      two: 'يومين',
+      one: 'يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get viewHeatmap => 'اعرض الخريطة الحرارية';
+
+  @override
+  String get yourProgress => 'تقدّمك';
+
+  @override
+  String get statsEmptySubtitle => 'العادات الصغيرة بتتجمع، يوم ورا يوم.';
+
+  @override
+  String get statsEmptyTitle => 'لسه مفيش إحصائيات';
+
+  @override
+  String get statsEmptyBody => 'علّم على عادة عشان تبدأ تلاحظ أنماط في يومك.';
+
+  @override
+  String get goToToday => 'روح لليوم';
+
+  @override
+  String get heatmapTitle => 'الخريطة الحرارية للعادات';
+
+  @override
+  String get heatmapSubtitle => 'نظرة هادية على آخر 5 أسابيع.';
+
+  @override
+  String get dateRangeLabel => 'الفترة الزمنية';
+
+  @override
+  String get last5Weeks => 'آخر 5 أسابيع';
+
+  @override
+  String get heatmapLess => 'أقل';
+
+  @override
+  String get heatmapMore => 'أكثر';
+
+  @override
+  String get heatmapCaption =>
+      'الأيام الغامقة معناها عادات أكتر اتعملت. الأيام الفاضية حاجة طبيعية في أي روتين.';
 }
