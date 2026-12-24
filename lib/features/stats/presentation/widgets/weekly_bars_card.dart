@@ -94,7 +94,7 @@ class _DayBar extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.space8),
         Text(
-          _weekdayInitial(l10n, day.date.weekday),
+          weekdayInitial(l10n, day.date.weekday),
           style: text.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
         ),
       ],
@@ -102,7 +102,7 @@ class _DayBar extends StatelessWidget {
   }
 }
 
-String _weekdayInitial(AppLocalizations l10n, int weekday) {
+String weekdayInitial(AppLocalizations l10n, int weekday) {
   return switch (weekday) {
     DateTime.monday => l10n.weekdayInitialMon,
     DateTime.tuesday => l10n.weekdayInitialTue,
