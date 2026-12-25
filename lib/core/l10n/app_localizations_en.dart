@@ -427,4 +427,92 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get heatmapCaption =>
       'Darker days show more habits completed. Blank days are a normal part of any routine.';
+
+  @override
+  String get settingsSubtitle => 'Make Routine fit the way you live.';
+
+  @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get reminders => 'Reminders';
+
+  @override
+  String get allowHabitNotifications => 'Allow habit notifications';
+
+  @override
+  String get themeSummarySystem => 'System theme';
+
+  @override
+  String get themeSummaryLight => 'Light theme';
+
+  @override
+  String get themeSummaryDark => 'Dark theme';
+
+  @override
+  String get languageSummarySystem => 'System language';
+
+  @override
+  String get settingsOfflineInfo =>
+      'Your routines and journal stay on this device.';
+
+  @override
+  String get preferencesLabel => 'PREFERENCES';
+
+  @override
+  String get matchThisDevice => 'Match this device';
+
+  @override
+  String get appearanceSubtitle => 'Choose how Routine looks on this device.';
+
+  @override
+  String get themeLabel => 'Theme';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get languageSubtitle => 'Set the language used across Routine.';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageArabic => 'العربية';
+
+  @override
+  String get languageArabicSubtitle => 'Arabic';
+
+  @override
+  String get languageSystem => 'System';
+
+  @override
+  String get languageInfo =>
+      'Choosing Arabic switches the interface to right-to-left. Charts and numbers keep their left-to-right order.';
+
+  @override
+  String get reminderChannelName => 'Habit reminders';
+
+  @override
+  String get reminderChannelDescription =>
+      'Gentle nudges for your scheduled habits.';
+
+  @override
+  String get reminderNotificationBody => 'A small step is enough.';
+
+  @override
+  String get notificationsBlocked =>
+      'Notifications are turned off for Routine. Enable them in your device settings.';
+
+  @override
+  String get openSettings => 'Open settings';
 }

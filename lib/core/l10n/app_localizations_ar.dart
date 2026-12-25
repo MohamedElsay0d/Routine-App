@@ -438,4 +438,90 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get heatmapCaption =>
       'الأيام الغامقة معناها عادات أكتر اتعملت. الأيام الفاضية حاجة طبيعية في أي روتين.';
+
+  @override
+  String get settingsSubtitle => 'خلّي روتين على مقاس يومك.';
+
+  @override
+  String get appearance => 'المظهر';
+
+  @override
+  String get language => 'اللغة';
+
+  @override
+  String get reminders => 'التذكيرات';
+
+  @override
+  String get allowHabitNotifications => 'اسمح بإشعارات العادات';
+
+  @override
+  String get themeSummarySystem => 'ثيم النظام';
+
+  @override
+  String get themeSummaryLight => 'الثيم الفاتح';
+
+  @override
+  String get themeSummaryDark => 'الثيم الغامق';
+
+  @override
+  String get languageSummarySystem => 'لغة النظام';
+
+  @override
+  String get settingsOfflineInfo => 'عاداتك ويومياتك محفوظين على الجهاز ده بس.';
+
+  @override
+  String get preferencesLabel => 'التفضيلات';
+
+  @override
+  String get matchThisDevice => 'زي إعدادات الجهاز';
+
+  @override
+  String get appearanceSubtitle => 'اختار شكل روتين على الجهاز ده.';
+
+  @override
+  String get themeLabel => 'الثيم';
+
+  @override
+  String get themeSystem => 'النظام';
+
+  @override
+  String get themeLight => 'فاتح';
+
+  @override
+  String get themeDark => 'غامق';
+
+  @override
+  String get languageSubtitle => 'اختار اللغة اللي روتين هيشتغل بيها.';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageArabic => 'العربية';
+
+  @override
+  String get languageArabicSubtitle => 'Arabic';
+
+  @override
+  String get languageSystem => 'النظام';
+
+  @override
+  String get languageInfo =>
+      'اختيار العربية بيحوّل الواجهة من اليمين للشمال. الرسوم البيانية والأرقام بتفضل بترتيبها من الشمال لليمين.';
+
+  @override
+  String get reminderChannelName => 'تذكيرات العادات';
+
+  @override
+  String get reminderChannelDescription => 'تنبيهات لطيفة لعاداتك في مواعيدها.';
+
+  @override
+  String get reminderNotificationBody => 'خطوة صغيرة كفاية.';
+
+  @override
+  String get notificationsBlocked =>
+      'الإشعارات مقفولة لروتين. فعّلها من إعدادات الجهاز.';
+
+  @override
+  String get openSettings => 'افتح الإعدادات';
 }

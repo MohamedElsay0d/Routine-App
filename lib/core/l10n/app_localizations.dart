@@ -817,6 +817,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Darker days show more habits completed. Blank days are a normal part of any routine.'**
   String get heatmapCaption;
+
+  /// No description provided for @settingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make Routine fit the way you live.'**
+  String get settingsSubtitle;
+
+  /// No description provided for @appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearance;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @reminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get reminders;
+
+  /// No description provided for @allowHabitNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow habit notifications'**
+  String get allowHabitNotifications;
+
+  /// No description provided for @themeSummarySystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System theme'**
+  String get themeSummarySystem;
+
+  /// No description provided for @themeSummaryLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light theme'**
+  String get themeSummaryLight;
+
+  /// No description provided for @themeSummaryDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark theme'**
+  String get themeSummaryDark;
+
+  /// No description provided for @languageSummarySystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System language'**
+  String get languageSummarySystem;
+
+  /// No description provided for @settingsOfflineInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Your routines and journal stay on this device.'**
+  String get settingsOfflineInfo;
+
+  /// No description provided for @preferencesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'PREFERENCES'**
+  String get preferencesLabel;
+
+  /// No description provided for @matchThisDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Match this device'**
+  String get matchThisDevice;
+
+  /// No description provided for @appearanceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how Routine looks on this device.'**
+  String get appearanceSubtitle;
+
+  /// No description provided for @themeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get themeLabel;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @languageSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the language used across Routine.'**
+  String get languageSubtitle;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// No description provided for @languageArabic.
+  ///
+  /// In en, this message translates to:
+  /// **'العربية'**
+  String get languageArabic;
+
+  /// No description provided for @languageArabicSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic'**
+  String get languageArabicSubtitle;
+
+  /// No description provided for @languageSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get languageSystem;
+
+  /// No description provided for @languageInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Choosing Arabic switches the interface to right-to-left. Charts and numbers keep their left-to-right order.'**
+  String get languageInfo;
+
+  /// No description provided for @reminderChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit reminders'**
+  String get reminderChannelName;
+
+  /// No description provided for @reminderChannelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle nudges for your scheduled habits.'**
+  String get reminderChannelDescription;
+
+  /// No description provided for @reminderNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A small step is enough.'**
+  String get reminderNotificationBody;
+
+  /// No description provided for @notificationsBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are turned off for Routine. Enable them in your device settings.'**
+  String get notificationsBlocked;
+
+  /// No description provided for @openSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get openSettings;
 }
 
 class _AppLocalizationsDelegate
