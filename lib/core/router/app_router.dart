@@ -5,6 +5,8 @@ import 'package:routine_app/features/habits/presentation/add_habit_screen.dart';
 import 'package:routine_app/features/habits/presentation/edit_habit_screen.dart';
 import 'package:routine_app/features/habits/presentation/habit_details_screen.dart';
 import 'package:routine_app/features/journal/presentation/journal_screen.dart';
+import 'package:routine_app/features/setting/presentation/appearance_screen.dart';
+import 'package:routine_app/features/setting/presentation/language_screen.dart';
 import 'package:routine_app/features/setting/presentation/settings_screen.dart';
 import 'package:routine_app/features/stats/presentation/stats_heatmap_screen.dart';
 import 'package:routine_app/features/stats/presentation/stats_screen.dart';
@@ -19,15 +21,13 @@ abstract final class AppRoutes {
   static String habitDetails(String habitId) => '$today/habit/$habitId';
   static String habitEdit(String habitId) => '$today/habit/$habitId/edit';
   static const String statsHeatmap = '$stats/heatmap';
+    static const String settingsAppearance = '$settings/appearance';
+  static const String settingsLanguage = '$settings/language';
 }
 
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>();
 
 abstract final class AppRouter {
-  // TODO: dev-only toggles fed by main.dart until the Settings screen exists.
-  static VoidCallback? onToggleTheme;
-  static VoidCallback? onToggleLocale;
-
   static final GoRouter router = GoRouter(
     navigatorKey: _rootNavigatorKey,
     initialLocation: AppRoutes.today,
@@ -47,10 +47,7 @@ abstract final class AppRouter {
               GoRoute(
                 path: AppRoutes.today,
                 builder: (BuildContext context, GoRouterState state) =>
-                    TodayScreen(
-                      onToggleTheme: () => AppRouter.onToggleTheme?.call(),
-                      onToggleLocale: () => AppRouter.onToggleLocale?.call(),
-                    ),
+                    const TodayScreen(),
                 routes: <RouteBase>[
                   GoRoute(
                     path: 'add',
@@ -108,10 +105,24 @@ abstract final class AppRouter {
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(
+                            GoRoute(
                 path: AppRoutes.settings,
                 builder: (BuildContext context, GoRouterState state) =>
                     const SettingsScreen(),
+                routes: <RouteBase>[
+                  GoRoute(
+                    path: 'appearance',
+                    parentNavigatorKey: _rootNavigatorKey,
+                    builder: (BuildContext context, GoRouterState state) =>
+                        const AppearanceScreen(),
+                  ),
+                  GoRoute(
+                    path: 'language',
+                    parentNavigatorKey: _rootNavigatorKey,
+                    builder: (BuildContext context, GoRouterState state) =>
+                        const LanguageScreen(),
+                  ),
+                ],
               ),
             ],
           ),

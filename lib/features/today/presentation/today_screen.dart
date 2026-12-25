@@ -16,13 +16,8 @@ import 'package:routine_app/features/today/presentation/widgets/tile.dart';
 
 class TodayScreen extends StatelessWidget {
   const TodayScreen({
-    required this.onToggleTheme,
-    required this.onToggleLocale,
     super.key,
   });
-
-  final VoidCallback onToggleTheme;
-  final VoidCallback onToggleLocale;
 
   @override
   Widget build(BuildContext context) {
@@ -53,8 +48,6 @@ class TodayScreen extends StatelessWidget {
                   dateLabel: dateLabel,
                   text: text,
                   scheme: scheme,
-                  onToggleLocale: onToggleLocale,
-                  onToggleTheme: onToggleTheme,
                 ),
                 Text(l10n.goodMorning, style: text.headlineMedium),
                 const SizedBox(height: AppSpacing.space4),
@@ -88,13 +81,11 @@ class TodayScreen extends StatelessWidget {
             AppSpacing.space20,
             AppSpacing.space80,
           ),
-          children: <Widget>[
+          children: [
             Header(
               dateLabel: dateLabel,
               text: text,
               scheme: scheme,
-              onToggleLocale: onToggleLocale,
-              onToggleTheme: onToggleTheme,
             ),
             Text(l10n.goodMorning, style: text.headlineMedium),
             const SizedBox(height: AppSpacing.space4),
