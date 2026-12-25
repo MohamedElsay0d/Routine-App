@@ -17,8 +17,6 @@ class HabitFormViewModel extends ChangeNotifier {
       weekDays = original == null || original.weekDays.length == 7
           ? {..._defaultWeekDays}
           : {...original.weekDays},
-      reminderEnabled = original == null || original.reminderMinutes != null,
-      reminderTime = _timeFromMinutes(original?.reminderMinutes),
       startDate = original == null
           ? dateOnly(DateTime.now())
           : dateOnly(original.createdAt.toLocal());
@@ -30,7 +28,6 @@ class HabitFormViewModel extends ChangeNotifier {
     DateTime.wednesday,
     DateTime.friday,
   };
-  static const TimeOfDay _defaultReminderTime = TimeOfDay(hour: 19, minute: 30);
 
   final HabitModel? _original;
   final TextEditingController nameController;
@@ -39,15 +36,8 @@ class HabitFormViewModel extends ChangeNotifier {
   int accentIndex;
   HabitFrequency frequency;
   final Set<int> weekDays;
-  bool reminderEnabled;
-  TimeOfDay reminderTime;
   DateTime startDate;
   bool get isLastStep => step == totalSteps - 1;
-
-  static TimeOfDay _timeFromMinutes(int? minutes) {
-    if (minutes == null) return _defaultReminderTime;
-    return TimeOfDay(hour: minutes ~/ 60, minute: minutes % 60);
-  }
 
   void _update(VoidCallback fn) {
     fn();
@@ -57,8 +47,6 @@ class HabitFormViewModel extends ChangeNotifier {
   void setIcon(HabitIcon v) => _update(() => icon = v);
   void setAccent(int v) => _update(() => accentIndex = v);
   void setFrequency(HabitFrequency v) => _update(() => frequency = v);
-  void setReminderEnabled(bool v) => _update(() => reminderEnabled = v);
-  void setReminderTime(TimeOfDay v) => _update(() => reminderTime = v);
   void setStartDate(DateTime v) => _update(() => startDate = dateOnly(v));
   void toggleDay(int d) => _update(() {
     if (!weekDays.remove(d)) weekDays.add(d);
@@ -99,9 +87,6 @@ class HabitFormViewModel extends ChangeNotifier {
     final selectedDays = frequency == HabitFrequency.daily
         ? _allDays
         : {...weekDays};
-    final reminderMinutes = reminderEnabled
-        ? reminderTime.hour * 60 + reminderTime.minute
-        : null;
 
     final original = _original;
     if (original == null) {
@@ -112,7 +97,6 @@ class HabitFormViewModel extends ChangeNotifier {
         accentIndex: accentIndex,
         weekDays: selectedDays,
         createdAt: startDate,
-        reminderMinutes: reminderMinutes,
       );
     }
 
@@ -121,7 +105,6 @@ class HabitFormViewModel extends ChangeNotifier {
       icon: icon,
       accentIndex: accentIndex,
       weekDays: selectedDays,
-      reminderMinutes: reminderMinutes,
       createdAt: startDate,
     );
   }

@@ -23,8 +23,6 @@ class SettingsViewModel extends ChangeNotifier {
     AppLanguage.arabic => const Locale('ar'),
   };
 
-  bool get remindersEnabled => _settings.remindersEnabled;
-
   Future<void> setThemeMode(AppThemeMode mode) async {
     if (mode == _settings.themeMode) return;
     _settings = _settings.copyWith(themeMode: mode);
@@ -35,13 +33,6 @@ class SettingsViewModel extends ChangeNotifier {
   Future<void> setLanguage(AppLanguage language) async {
     if (language == _settings.language) return;
     _settings = _settings.copyWith(language: language);
-    notifyListeners();
-    await _repo.saveSettings(_settings);
-  }
-
-  Future<void> setRemindersEnabled(bool enabled) async {
-    if (enabled == _settings.remindersEnabled) return;
-    _settings = _settings.copyWith(remindersEnabled: enabled);
     notifyListeners();
     await _repo.saveSettings(_settings);
   }

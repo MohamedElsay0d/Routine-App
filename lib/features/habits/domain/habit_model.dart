@@ -21,7 +21,6 @@ class HabitModel {
     required this.accentIndex,
     required this.weekDays,
     required this.createdAt,
-    this.reminderMinutes,
     this.timesPerWeek,
     this.notes,
   });
@@ -31,7 +30,6 @@ class HabitModel {
   final HabitIcon icon;
   final int accentIndex;
   final Set<int> weekDays;
-  final int? reminderMinutes;
   final int? timesPerWeek;
   final String? notes;
 
@@ -55,7 +53,6 @@ class HabitModel {
     HabitIcon? icon,
     int? accentIndex,
     Set<int>? weekDays,
-    Object? reminderMinutes = _unset,
     Object? timesPerWeek = _unset,
     Object? notes = _unset,
     DateTime? createdAt,
@@ -66,9 +63,6 @@ class HabitModel {
       icon: icon ?? this.icon,
       accentIndex: accentIndex ?? this.accentIndex,
       weekDays: weekDays ?? this.weekDays,
-      reminderMinutes: identical(reminderMinutes, _unset)
-          ? this.reminderMinutes
-          : reminderMinutes as int?,
       timesPerWeek: identical(timesPerWeek, _unset)
           ? this.timesPerWeek
           : timesPerWeek as int?,
@@ -85,7 +79,6 @@ class HabitModel {
       'icon': icon.name,
       'accentIndex': accentIndex,
       'weekdays': sortedWeekdays,
-      'reminderMinutes': reminderMinutes,
       'timesPerWeek': timesPerWeek,
       'notes': notes,
       'createdAt': createdAt.toUtc().toIso8601String(),
@@ -104,7 +97,6 @@ class HabitModel {
       weekDays: ((json['weekdays'] as List<dynamic>?) ?? const <dynamic>[])
           .map((value) => value as int)
           .toSet(),
-      reminderMinutes: json['reminderMinutes'] as int?,
       timesPerWeek: json['timesPerWeek'] as int?,
       notes: json['notes'] as String?,
       createdAt: DateTime.parse(json['createdAt'] as String),
@@ -120,7 +112,6 @@ class HabitModel {
             other.icon == icon &&
             other.accentIndex == accentIndex &&
             _sameWeekdays(other.weekDays) &&
-            other.reminderMinutes == reminderMinutes &&
             other.timesPerWeek == timesPerWeek &&
             other.notes == notes &&
             other.createdAt == createdAt;
@@ -139,7 +130,6 @@ class HabitModel {
       icon,
       accentIndex,
       Object.hashAll(sortedWeekdays),
-      reminderMinutes,
       timesPerWeek,
       notes,
       createdAt,

@@ -73,20 +73,6 @@ class SettingsScreen extends StatelessWidget {
                     subtitle: languageSummary,
                     onTap: () => context.push(AppRoutes.settingsLanguage),
                   ),
-                  const Divider(
-                    indent: AppSpacing.space16,
-                    endIndent: AppSpacing.space16,
-                  ),
-                  SettingsTile(
-                    icon: Icons.notifications_none,
-                    title: l10n.reminders,
-                    subtitle: l10n.allowHabitNotifications,
-                    onTap: () => vm.setRemindersEnabled(!vm.remindersEnabled),
-                    trailing: Switch(
-                      value: vm.remindersEnabled,
-                      onChanged: vm.setRemindersEnabled,
-                    ),
-                  ),
                 ],
               ),
             ),
