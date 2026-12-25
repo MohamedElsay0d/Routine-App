@@ -73,17 +73,6 @@ class FrequencyField extends StatelessWidget {
   }
 }
 
-Future<void> pickReminderTime(
-  BuildContext context,
-  HabitFormViewModel vm,
-) async {
-  final TimeOfDay? picked = await showTimePicker(
-    context: context,
-    initialTime: vm.reminderTime,
-  );
-  if (picked != null) vm.setReminderTime(picked);
-}
-
 Future<void> pickStartDate(BuildContext context, HabitFormViewModel vm) async {
   final DateTime today = dateOnly(DateTime.now());
   final DateTime? picked = await showDatePicker(

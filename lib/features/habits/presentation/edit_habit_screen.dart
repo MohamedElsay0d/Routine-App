@@ -6,7 +6,7 @@ import 'package:routine_app/core/theme/app_spacing.dart';
 import 'package:routine_app/features/habits/domain/functionality_of_edit_habit.dart';
 import 'package:routine_app/features/habits/presentation/habit_form_view_model.dart';
 import 'package:routine_app/features/habits/presentation/widgets/frequency_sheet.dart';
-import 'package:routine_app/features/habits/presentation/widgets/habit_reminder_card.dart';
+import 'package:routine_app/features/habits/presentation/widgets/start_date_card.dart';
 import 'package:routine_app/features/today/presentation/today_view_model.dart';
 
 
@@ -107,16 +107,12 @@ class _EditHabitView extends StatelessWidget {
                       onTap: () => showFrequencySheet(context, vm),
                     ),
                     const SizedBox(height: AppSpacing.space16),
-                    HabitReminderCard(
-                      title: l10n.reminder,
-                      reminderEnabled: vm.reminderEnabled,
-                      onReminderChanged: vm.setReminderEnabled,
-                      timeLabel: l10n.timeLabel,
-                      time: vm.reminderTime,
-                      onTimeTap: () => pickReminderTime(context, vm),
-                      startDateLabel: l10n.startDate,
-                      startDate: vm.startDate,
-                      onStartDateTap: () =>pickStartDate(context, vm),
+                    Text(l10n.startDate, style: text.titleMedium),
+                    const SizedBox(height: AppSpacing.space12),
+                    StartDateCard(
+                      label: l10n.starts,
+                      date: vm.startDate,
+                      onTap: () => pickStartDate(context, vm),
                     ),
                   ],
                 ),

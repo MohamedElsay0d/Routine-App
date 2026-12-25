@@ -228,13 +228,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get makeTimeForIt => 'خصّص لها وقت';
 
   @override
-  String get makeTimeForItSubtitle => 'تنبيه بسيط يساعدك تبدأ.';
-
-  @override
-  String get remindMe => 'فكّرني';
-
-  @override
-  String get reminderTime => 'وقت التذكير';
+  String get makeTimeForItSubtitle => 'اختار اليوم اللي عايز تبدأ فيه.';
 
   @override
   String get startDate => 'تاريخ البدء';
@@ -247,7 +241,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get keepItFlexibleBody =>
-      'تقدر تغيّر الوقت أو تقفل التذكير من تفاصيل العادة.';
+      'تقدر تعدّل تاريخ البدء في أي وقت من تفاصيل العادة.';
 
   @override
   String get saveHabit => 'احفظ العادة';
@@ -325,12 +319,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get done => 'تم';
-
-  @override
-  String get reminder => 'تذكير';
-
-  @override
-  String get timeLabel => 'الوقت';
 
   @override
   String get saveChanges => 'احفظ التعديلات';
@@ -449,12 +437,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get language => 'اللغة';
 
   @override
-  String get reminders => 'التذكيرات';
-
-  @override
-  String get allowHabitNotifications => 'اسمح بإشعارات العادات';
-
-  @override
   String get themeSummarySystem => 'ثيم النظام';
 
   @override
@@ -508,20 +490,4 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get languageInfo =>
       'اختيار العربية بيحوّل الواجهة من اليمين للشمال. الرسوم البيانية والأرقام بتفضل بترتيبها من الشمال لليمين.';
-
-  @override
-  String get reminderChannelName => 'تذكيرات العادات';
-
-  @override
-  String get reminderChannelDescription => 'تنبيهات لطيفة لعاداتك في مواعيدها.';
-
-  @override
-  String get reminderNotificationBody => 'خطوة صغيرة كفاية.';
-
-  @override
-  String get notificationsBlocked =>
-      'الإشعارات مقفولة لروتين. فعّلها من إعدادات الجهاز.';
-
-  @override
-  String get openSettings => 'افتح الإعدادات';
 }

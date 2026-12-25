@@ -167,10 +167,5 @@ String _scheduleLabel(BuildContext context, HabitModel habit) {
             if (habit.weekDays.contains(day)) labels[day]!,
         ].join(', ');
 
-  final minutes = habit.reminderMinutes;
-  final time = minutes == null
-      ? null
-      : TimeOfDay(hour: minutes ~/ 60, minute: minutes % 60).format(context);
-
-  return <String>[if (frequency.isNotEmpty) frequency, ?time].join(' · ');
+  return frequency;
 }

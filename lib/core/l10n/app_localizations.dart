@@ -431,20 +431,8 @@ abstract class AppLocalizations {
   /// No description provided for @makeTimeForItSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'A gentle reminder can help you get started.'**
+  /// **'Pick the day you want to begin.'**
   String get makeTimeForItSubtitle;
-
-  /// No description provided for @remindMe.
-  ///
-  /// In en, this message translates to:
-  /// **'Remind me'**
-  String get remindMe;
-
-  /// No description provided for @reminderTime.
-  ///
-  /// In en, this message translates to:
-  /// **'Reminder time'**
-  String get reminderTime;
 
   /// No description provided for @startDate.
   ///
@@ -467,7 +455,7 @@ abstract class AppLocalizations {
   /// No description provided for @keepItFlexibleBody.
   ///
   /// In en, this message translates to:
-  /// **'You can change the time or turn off the reminder from habit details.'**
+  /// **'You can change your start date anytime from habit details.'**
   String get keepItFlexibleBody;
 
   /// No description provided for @saveHabit.
@@ -619,18 +607,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get done;
-
-  /// No description provided for @reminder.
-  ///
-  /// In en, this message translates to:
-  /// **'Reminder'**
-  String get reminder;
-
-  /// No description provided for @timeLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Time'**
-  String get timeLabel;
 
   /// No description provided for @saveChanges.
   ///
@@ -836,18 +812,6 @@ abstract class AppLocalizations {
   /// **'Language'**
   String get language;
 
-  /// No description provided for @reminders.
-  ///
-  /// In en, this message translates to:
-  /// **'Reminders'**
-  String get reminders;
-
-  /// No description provided for @allowHabitNotifications.
-  ///
-  /// In en, this message translates to:
-  /// **'Allow habit notifications'**
-  String get allowHabitNotifications;
-
   /// No description provided for @themeSummarySystem.
   ///
   /// In en, this message translates to:
@@ -955,36 +919,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choosing Arabic switches the interface to right-to-left. Charts and numbers keep their left-to-right order.'**
   String get languageInfo;
-
-  /// No description provided for @reminderChannelName.
-  ///
-  /// In en, this message translates to:
-  /// **'Habit reminders'**
-  String get reminderChannelName;
-
-  /// No description provided for @reminderChannelDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Gentle nudges for your scheduled habits.'**
-  String get reminderChannelDescription;
-
-  /// No description provided for @reminderNotificationBody.
-  ///
-  /// In en, this message translates to:
-  /// **'A small step is enough.'**
-  String get reminderNotificationBody;
-
-  /// No description provided for @notificationsBlocked.
-  ///
-  /// In en, this message translates to:
-  /// **'Notifications are turned off for Routine. Enable them in your device settings.'**
-  String get notificationsBlocked;
-
-  /// No description provided for @openSettings.
-  ///
-  /// In en, this message translates to:
-  /// **'Open settings'**
-  String get openSettings;
 }
 
 class _AppLocalizationsDelegate

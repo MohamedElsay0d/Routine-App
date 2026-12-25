@@ -15,25 +15,43 @@ import 'package:routine_app/features/today/presentation/today_view_model.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await AppStorage.init();
-  runApp(const RoutineApp());
+
+  final habitRepo = HabitRepo();
+  final settingsViewModel = SettingsViewModel(SettingsRepo());
+  final todayViewModel = TodayViewModel(habitRepo);
+
+  runApp(
+    RoutineApp(
+      settingsViewModel: settingsViewModel,
+      todayViewModel: todayViewModel,
+      statsViewModel: StatsViewModel(todayViewModel),
+      journalViewModel: JournalViewModel(JournalRepo()),
+    ),
+  );
 }
 
 class RoutineApp extends StatelessWidget {
-  const RoutineApp({super.key});
+  const RoutineApp({
+    super.key,
+    required this.settingsViewModel,
+    required this.todayViewModel,
+    required this.statsViewModel,
+    required this.journalViewModel,
+  });
+
+  final SettingsViewModel settingsViewModel;
+  final TodayViewModel todayViewModel;
+  final StatsViewModel statsViewModel;
+  final JournalViewModel journalViewModel;
 
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(
-          create: (_) => SettingsViewModel(SettingsRepo()),
-        ),
-        ChangeNotifierProvider(create: (_) => TodayViewModel(HabitRepo())),
-        ChangeNotifierProvider(
-          create: (context) =>
-              StatsViewModel(context.read<TodayViewModel>()),
-        ),
-        ChangeNotifierProvider(create: (_) => JournalViewModel(JournalRepo())),
+        ChangeNotifierProvider.value(value: settingsViewModel),
+        ChangeNotifierProvider.value(value: todayViewModel),
+        ChangeNotifierProvider.value(value: statsViewModel),
+        ChangeNotifierProvider.value(value: journalViewModel),
       ],
       child: Consumer<SettingsViewModel>(
         builder: (context, settings, _) {

@@ -114,10 +114,6 @@ Widget _stepBody(BuildContext context, HabitFormViewModel c) {
       onWeekDayToggled: c.toggleDay,
     ),
     _ => StepThreeForm(
-      reminderEnabled: c.reminderEnabled,
-      onReminderChanged: c.setReminderEnabled,
-      reminderTime: c.reminderTime,
-      onReminderTimeTap: () => _pickReminderTime(context, c),
       startDate: c.startDate,
       onStartDateTap: () => _pickStartDate(context, c),
     ),
@@ -152,17 +148,6 @@ Future<void> _onPrimaryPressed(BuildContext context) async {
   await context.read<TodayViewModel>().addHabit(c.build());
   if (!context.mounted) return;
   context.pop();
-}
-
-Future<void> _pickReminderTime(
-  BuildContext context,
-  HabitFormViewModel c,
-) async {
-  final TimeOfDay? picked = await showTimePicker(
-    context: context,
-    initialTime: c.reminderTime,
-  );
-  if (picked != null) c.setReminderTime(picked);
 }
 
 Future<void> _pickStartDate(BuildContext context, HabitFormViewModel c) async {

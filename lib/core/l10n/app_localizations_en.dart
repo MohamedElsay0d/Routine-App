@@ -217,14 +217,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get makeTimeForIt => 'Make time for it';
 
   @override
-  String get makeTimeForItSubtitle =>
-      'A gentle reminder can help you get started.';
-
-  @override
-  String get remindMe => 'Remind me';
-
-  @override
-  String get reminderTime => 'Reminder time';
+  String get makeTimeForItSubtitle => 'Pick the day you want to begin.';
 
   @override
   String get startDate => 'Start date';
@@ -237,7 +230,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get keepItFlexibleBody =>
-      'You can change the time or turn off the reminder from habit details.';
+      'You can change your start date anytime from habit details.';
 
   @override
   String get saveHabit => 'Save habit';
@@ -315,12 +308,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get done => 'Done';
-
-  @override
-  String get reminder => 'Reminder';
-
-  @override
-  String get timeLabel => 'Time';
 
   @override
   String get saveChanges => 'Save changes';
@@ -438,12 +425,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get language => 'Language';
 
   @override
-  String get reminders => 'Reminders';
-
-  @override
-  String get allowHabitNotifications => 'Allow habit notifications';
-
-  @override
   String get themeSummarySystem => 'System theme';
 
   @override
@@ -498,21 +479,4 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get languageInfo =>
       'Choosing Arabic switches the interface to right-to-left. Charts and numbers keep their left-to-right order.';
-
-  @override
-  String get reminderChannelName => 'Habit reminders';
-
-  @override
-  String get reminderChannelDescription =>
-      'Gentle nudges for your scheduled habits.';
-
-  @override
-  String get reminderNotificationBody => 'A small step is enough.';
-
-  @override
-  String get notificationsBlocked =>
-      'Notifications are turned off for Routine. Enable them in your device settings.';
-
-  @override
-  String get openSettings => 'Open settings';
 }
